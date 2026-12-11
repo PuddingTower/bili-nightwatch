@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T00:13:59+08:00",
-  "ready_count": 24,
-  "done_count": 8,
+  "updatedAt": "2026-12-12T00:18:47+08:00",
+  "ready_count": 20,
+  "done_count": 12,
   "batches": [
     {
       "batch_id": "batch_20261211_232415",
@@ -141,7 +141,7 @@
       "job_id": "ep_BV1JYmwBxEhQ_p1",
       "batch_id": "batch_20261211_232415",
       "order": 6,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1JYmwBxEhQ",
       "page": 1,
       "title": "【交易系统2.0】6. 尽量多赚与尽量少亏，长期坚持哪一点更有优势。（轮回化势诀第6期）",
@@ -160,7 +160,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1JYmwBxEhQ_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:18:47+08:00"
     },
     {
       "job_id": "ep_BV1VgyaYaEu5_p1",
@@ -341,7 +341,7 @@
       "job_id": "ep_BV1BkCnzjEpQ_p1",
       "batch_id": "batch_20261211_232415",
       "order": 14,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1BkCnzjEpQ",
       "page": 1,
       "title": "261211 趋势通正式版 Avalon 3.0 2612a",
@@ -360,7 +360,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1BkCnzjEpQ_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:18:47+08:00"
     },
     {
       "job_id": "ep_BV1fBBcBfELT_p1",
@@ -566,7 +566,7 @@
       "job_id": "ep_BV1jn1wB2EXH_p1",
       "batch_id": "batch_20261211_232415",
       "order": 23,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1jn1wB2EXH",
       "page": 1,
       "title": "【交易系统2.0】2. 你愿意为长期稳定赚钱，放弃哪些东西。（轮回化势诀第2期）",
@@ -585,7 +585,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1jn1wB2EXH_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:18:47+08:00"
     },
     {
       "job_id": "ep_BV1ukXSBpEEQ_p1",
@@ -691,7 +691,7 @@
       "job_id": "ep_BV1yC2KBgEtY_p1",
       "batch_id": "batch_20261211_232415",
       "order": 28,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1yC2KBgEtY",
       "page": 1,
       "title": "【交易系统2.0】3. 格局赚得更多，还是小偷小摸更多。（轮回化势诀第3期）",
@@ -710,7 +710,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1yC2KBgEtY_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:18:47+08:00"
     },
     {
       "job_id": "ep_BV1B63z6BEgs_p1",
