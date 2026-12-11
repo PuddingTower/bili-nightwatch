@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-11T23:24:15+08:00",
-  "ready_count": 32,
-  "done_count": 0,
+  "updatedAt": "2026-12-12T00:12:31+08:00",
+  "ready_count": 28,
+  "done_count": 4,
   "batches": [
     {
       "batch_id": "batch_20261211_232415",
@@ -116,7 +116,7 @@
       "job_id": "ep_BV12H4s6EECS_p1",
       "batch_id": "batch_20261211_232415",
       "order": 5,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV12H4s6EECS",
       "page": 1,
       "title": "261108 技术指标到底能不能赚钱？",
@@ -135,7 +135,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV12H4s6EECS_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:12:31+08:00"
     },
     {
       "job_id": "ep_BV1JYmwBxEhQ_p1",
@@ -391,7 +391,7 @@
       "job_id": "ep_BV1tJ1LYLERG_p1",
       "batch_id": "batch_20261211_232415",
       "order": 16,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1tJ1LYLERG",
       "page": 1,
       "title": "【从零构建交易系统】4. 趋势线在实战中的应用",
@@ -410,7 +410,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1tJ1LYLERG_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:12:31+08:00"
     },
     {
       "job_id": "ep_BV1BPszznEer_p1",
@@ -491,7 +491,7 @@
       "job_id": "ep_BV1pNSzY2E7y_p1",
       "batch_id": "batch_20261211_232415",
       "order": 20,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1pNSzY2E7y",
       "page": 1,
       "title": "【从零构建交易系统】5. 如何寻找突破的关键位，以及区分走势的牛熊",
@@ -510,13 +510,13 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1pNSzY2E7y_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:12:31+08:00"
     },
     {
       "job_id": "ep_BV137DzYaETf_p1",
       "batch_id": "batch_20261211_232415",
       "order": 21,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV137DzYaETf",
       "page": 1,
       "title": "【从零构建交易系统】6. 如何选出即将启动的强势个股",
@@ -535,7 +535,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV137DzYaETf_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:12:31+08:00"
     },
     {
       "job_id": "ep_BV1RSHj6bE1j_p1",
