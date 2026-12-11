@@ -47,10 +47,10 @@ jobs:
           ref: main
           fetch-depth: 5
 
-      - name: Set up Python & dependencies
+      - name: Set up Python & dependencies (fast apt binaries)
         run: |
-          which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          python3 -m pip install --quiet requests pillow numpy cryptography
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-requests python3-pil python3-numpy python3-cryptography
 
       - name: Run BiliNightWatch Packer
         env:
@@ -71,6 +71,8 @@ jobs:
             --repo "${{ github.repository }}" \
             --release-tag "media-inbox" \
             --out-dir "/tmp/bili_pack_assets" \
+            --max-items 40 \
+            --workers 4 \
             --refreshed-cookie-out "/tmp/refreshed_bili_cookie.json" \
             $FORCE_FLAG
 

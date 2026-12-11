@@ -37,15 +37,17 @@ jobs:
             python3 scripts/apply_reports.py --rebuild-only
           fi
 
-      - name: Clean up consumed temporary MP4 assets from media-inbox Release
+      - name: Retain shared episode bundles across multi-session runs (cleanup only legacy nw_* temp files)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -s /tmp/cleanup_assets.txt ]; then
             while IFS= read -r asset; do
-              if [ -n "$asset" ]; then
-                gh release delete-asset media-inbox "$asset" -y >/dev/null 2>&1 || true
-              fi
+              case "$asset" in
+                nw_*)
+                  gh release delete-asset media-inbox "$asset" -y >/dev/null 2>&1 || true
+                  ;;
+              esac
             done < /tmp/cleanup_assets.txt
           fi
 

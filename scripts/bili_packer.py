@@ -15,6 +15,7 @@ Runs in GitHub Actions (isolated from Gemini Task so Gemini never touches cookie
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import datetime as dt
 import hashlib
 import json
@@ -635,6 +636,7 @@ def fetch_side_channel_metadata(s: requests.Session, bvid: str, page_no: int) ->
         "pubdate": pubdate,
         "pubdate_iso": dt.datetime.fromtimestamp(pubdate, dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M") if pubdate else "",
         "duration_sec": duration,
+        "is_upower_exclusive": bool(view.get("is_upower_exclusive")),
         "description": desc[:2000],
         "url": f"https://www.bilibili.com/video/{bvid}" + (f"?p={page_no}" if page_no > 1 else ""),
         "pic": view.get("pic", ""),
@@ -725,25 +727,24 @@ def pack_single_video(
         raw_v: Path | None = None
         raw_a: Path | None = None
 
-        # 1. Try logged-in 1080P DASH first if logged in
-        if is_login:
+        # 1. Try DASH (fnval=4048) first: gives 1080P (qn=80) when logged in, and full-length 720P (qn=64) + clean separate audio on public videos!
+        if not meta.get("is_upower_exclusive") or is_login:
             q_params = sign_wbi(
                 {"bvid": bvid, "cid": cid, "qn": 80, "fnval": 4048, "fourk": 1},
                 mixin_key,
             )
             play = s.get("https://api.bilibili.com/x/player/wbi/playurl", params=q_params, timeout=12).json().get("data") or {}
             dash = play.get("dash") or {}
-            videos = [v for v in (dash.get("video") or []) if int(v.get("id", 0)) <= 80]
+            videos = [v for v in (dash.get("video") or []) if int(v.get("id", 0)) <= (80 if is_login else 64)]
             if videos:
-                # Sort by highest quality <= 80, preferring avc1 for fast universal decode
                 videos.sort(key=lambda v: (int(v.get("id", 0)), 1 if "avc" in str(v.get("codecs", "")) else 0), reverse=True)
                 chosen_v = videos[0]
                 v_urls = [chosen_v.get("baseUrl", ""), chosen_v.get("base_url", "")] + (chosen_v.get("backupUrl") or chosen_v.get("backup_url") or [])
                 cand_v = tmp_dir / "raw_video.m4s"
                 if download_stream_to_file(s, [u for u in v_urls if u], cand_v):
                     raw_v = cand_v
-                    actual_quality = int(chosen_v.get("id", 80))
-                    quality_label = f"{chosen_v.get('width', 1920)}x{chosen_v.get('height', 1080)}_DASH_q{actual_quality}"
+                    actual_quality = int(chosen_v.get("id", 64))
+                    quality_label = f"{chosen_v.get('width', 1280)}x{chosen_v.get('height', 720)}_DASH_q{actual_quality}"
 
                 audios = dash.get("audio") or []
                 if raw_v and audios:
@@ -754,7 +755,7 @@ def pack_single_video(
                     if download_stream_to_file(s, [u for u in a_urls if u], cand_a, min_bytes=8192):
                         raw_a = cand_a
 
-        # 2. Fallback (or primary when no cookie): WBI try_look=1 720P muxed MP4
+        # 2. Fallback: WBI try_look=1 muxed MP4
         if raw_v is None:
             q_params = sign_wbi(
                 {"bvid": bvid, "cid": cid, "qn": 80, "fnval": 1, "fourk": 1, "try_look": 1},
@@ -815,7 +816,8 @@ def main():
     parser.add_argument("--out-dir", default="/tmp/bili_pack_assets", help="Output folder for Release assets")
     parser.add_argument("--repo", default="PuddingTower/bili-nightwatch", help="owner/repo for public Release URLs")
     parser.add_argument("--release-tag", default="media-inbox", help="GitHub Release tag hosting temporary MP4s")
-    parser.add_argument("--max-items", type=int, default=20, help="Max videos to expand per submission")
+    parser.add_argument("--max-items", type=int, default=40, help="Max videos to expand per submission")
+    parser.add_argument("--workers", type=int, default=3, help="Parallel ffmpeg/download workers")
     parser.add_argument("--force", action="store_true", help="Re-queue even if same BV was recently queued")
     parser.add_argument("--refreshed-cookie-out", default="", help="Optional path to save auto-refreshed cookie JSON")
     args = parser.parse_args()
@@ -854,23 +856,39 @@ def main():
     }
 
     base_dl = f"https://github.com/{args.repo}/releases/download/{args.release_tag}"
-    added_count = 0
-
+    to_pack: list[tuple[int, str, int, str]] = []
     for idx, entry in enumerate(parsed_items, 1):
         bvid = entry["bvid"]
         page_no = int(entry["page"])
         if not args.force and (bvid, page_no) in existing_ready_keys:
             print(f"[skip] {bvid} P{page_no} is already in ready queue.")
             continue
+        job_id = f"ep_{bvid}_p{page_no}"
+        to_pack.append((idx, bvid, page_no, job_id))
 
-        job_id = f"nw_{ts_tag}_{idx:02d}_{bvid}_p{page_no}"
+    def _worker(task_tuple: tuple[int, str, int, str]) -> tuple[int, str, int, str, dict[str, Any] | None]:
+        idx, bvid, page_no, job_id = task_tuple
+        ws = create_bili_session(cookie_dict)
         print(f"[pack {idx}/{len(parsed_items)}] Packing {bvid} P{page_no} -> {job_id} ...")
         try:
-            meta, _ = pack_single_video(s, mixin_key, is_login, bvid, page_no, job_id, out_dir)
+            meta, _ = pack_single_video(ws, mixin_key, is_login, bvid, page_no, job_id, out_dir)
+            return (idx, bvid, page_no, job_id, meta)
         except Exception as exc:
             print(f"[error] Failed packing {bvid} P{page_no}: {exc}")
-            continue
+            return (idx, bvid, page_no, job_id, None)
 
+    results: list[tuple[int, str, int, str, dict[str, Any] | None]] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(args.workers, 4))) as pool:
+        for res_item in pool.map(_worker, to_pack):
+            results.append(res_item)
+
+    results.sort(key=lambda x: x[0])
+    existing_by_job_id = {it.get("job_id"): it for it in queue_data.get("items", [])}
+    added_count = 0
+
+    for idx, bvid, page_no, job_id, meta in results:
+        if meta is None:
+            continue
         item_record = {
             "job_id": job_id,
             "batch_id": batch_id,
@@ -892,7 +910,10 @@ def main():
             "queued_at": now_iso(),
             "completed_at": None,
         }
-        queue_data["items"].append(item_record)
+        if job_id in existing_by_job_id:
+            existing_by_job_id[job_id].update(item_record)
+        else:
+            queue_data["items"].append(item_record)
         added_count += 1
 
     if added_count > 0:
