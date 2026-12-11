@@ -389,20 +389,24 @@ def parse_targets_and_focus(s: requests.Session, mixin_key: str, raw_targets: st
 
 
 def build_mirror_candidates(urls: list[str]) -> list[str]:
+    in_actions = os.environ.get("GITHUB_ACTIONS") == "true"
+    raw_clean = [u for u in urls if u and "mcdn.bilivideo" not in u and ":8000" not in u and ":8080" not in u]
+    base_list = raw_clean or [u for u in urls if u]
+
+    mirrors: list[str] = []
+    for u in base_list:
+        parsed = urllib.parse.urlsplit(u)
+        if ".bilivideo." in parsed.netloc or ".akamaized.net" in parsed.netloc:
+            for host in OVERSEAS_CDN_MIRRORS:
+                mirrors.append(urllib.parse.urlunsplit((parsed.scheme, host, parsed.path, parsed.query, parsed.fragment)))
+
+    ordered = (mirrors + base_list) if in_actions else (base_list + mirrors)
     out: list[str] = []
     seen: set[str] = set()
-    for u in urls:
+    for u in ordered:
         if u and u not in seen:
             seen.add(u)
             out.append(u)
-    for u in list(out):
-        parsed = urllib.parse.urlsplit(u)
-        if ".bilivideo.com" in parsed.netloc or ".akamaized.net" in parsed.netloc:
-            for host in OVERSEAS_CDN_MIRRORS:
-                cand = urllib.parse.urlunsplit((parsed.scheme, host, parsed.path, parsed.query, parsed.fragment))
-                if cand not in seen:
-                    seen.add(cand)
-                    out.append(cand)
     return out
 
 
@@ -416,7 +420,7 @@ def download_stream_to_file(s: requests.Session, urls: list[str], dest: Path, mi
     for idx, url in enumerate(candidates):
         host = urllib.parse.urlsplit(url).netloc
         try:
-            with s.get(url, headers=headers, stream=True, timeout=(10, 45)) as r:
+            with s.get(url, headers=headers, stream=True, timeout=(6, 20)) as r:
                 if r.status_code not in (200, 206):
                     print(f"  [cdn {idx+1}/{len(candidates)}] {host} -> HTTP {r.status_code}")
                     continue
@@ -667,7 +671,7 @@ def transcode_for_gemini_carbon(raw_video: Path, raw_audio: Path | None, out_dir
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
             *inputs, *maps,
             "-vf", vf,
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "24", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-ac", "1", "-ar", "16000", "-b:a", "32k",
             "-f", "segment", "-segment_time", "1800", "-reset_timestamps", "1",
             seg_pattern,
@@ -681,7 +685,7 @@ def transcode_for_gemini_carbon(raw_video: Path, raw_audio: Path | None, out_dir
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
             *inputs, *maps,
             "-vf", vf,
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "24", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-ac", "1", "-ar", "16000", "-b:a", "32k",
             "-movflags", "+faststart",
             str(out_mp4),
@@ -777,9 +781,9 @@ def pack_single_video(
         mp4_parts: list[Path] = []
 
         if raw_v is not None:
-            keyframes = extract_keyframes_from_video(raw_v, kf_dir, max_frames=12)
             mp4_parts = transcode_for_gemini_carbon(raw_v, raw_a, work_dir, job_id, duration_sec)
             assets_to_upload.extend(mp4_parts)
+            keyframes = extract_keyframes_from_video(mp4_parts[0], kf_dir, max_frames=12)
         else:
             print(f"[warn] Direct video stream unavailable for {bvid}; falling back to HD videoshot keyframes.")
             keyframes = extract_videoshot_fallback(s, bvid, cid, kf_dir, max_frames=12)
@@ -820,6 +824,9 @@ def main():
     parser.add_argument("--workers", type=int, default=3, help="Parallel ffmpeg/download workers")
     parser.add_argument("--force", action="store_true", help="Re-queue even if same BV was recently queued")
     parser.add_argument("--refreshed-cookie-out", default="", help="Optional path to save auto-refreshed cookie JSON")
+    parser.add_argument("--plan-shards-out", default="", help="Only expand targets and write shard JSON matrix, no video download")
+    parser.add_argument("--shards", type=int, default=8, help="Max parallel matrix shards when --plan-shards-out is used")
+    parser.add_argument("--merge-metas-dir", default="", help="Finalize queue.json from directory of *_meta.json files without downloading")
     args = parser.parse_args()
 
     out_dir = Path(args.out_dir)
@@ -831,6 +838,59 @@ def main():
         queue_data = json.loads(queue_path.read_text(encoding="utf-8"))
     else:
         queue_data = {"updatedAt": now_iso(), "batches": [], "items": []}
+
+    if args.merge_metas_dir:
+        metas_root = Path(args.merge_metas_dir)
+        meta_files = sorted(metas_root.rglob("*_meta.json"))
+        ts_tag = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y%m%d_%H%M%S")
+        batch_id = f"batch_{ts_tag}"
+        base_dl = f"https://github.com/{args.repo}/releases/download/{args.release_tag}"
+        existing_by_job_id = {it.get("job_id"): it for it in queue_data.get("items", [])}
+        focus_val = args.focus.strip() or "全面提取视频核心结论、时间轴关键信息（带 MM:SS 时间戳）、画面/图表/板书细节还原、方法论逻辑拆解与潜在局限审视。"
+        added_count = 0
+        for idx, mf in enumerate(meta_files, 1):
+            meta = json.loads(mf.read_text(encoding="utf-8"))
+            job_id = meta["job_id"]
+            item_record = {
+                "job_id": job_id,
+                "batch_id": batch_id,
+                "order": idx,
+                "status": "ready",
+                "bvid": meta["bvid"],
+                "page": int(meta.get("page", 1)),
+                "title": meta["title"],
+                "owner": meta["owner"],
+                "duration_sec": meta["duration_sec"],
+                "pubdate_iso": meta.get("pubdate_iso", ""),
+                "url": meta["url"],
+                "quality_label": meta["quality_label"],
+                "mp4_urls": [f"{base_dl}/{fname}" for fname in meta["mp4_files"]],
+                "mp4_sizes_mb": meta["mp4_sizes_mb"],
+                "keyframes_url": f"{base_dl}/{meta['keyframes_archive']}",
+                "meta_url": f"{base_dl}/{job_id}_meta.json",
+                "focus": focus_val,
+                "queued_at": now_iso(),
+                "completed_at": None,
+            }
+            if job_id in existing_by_job_id:
+                existing_by_job_id[job_id].update(item_record)
+            else:
+                queue_data["items"].append(item_record)
+            added_count += 1
+        if added_count > 0:
+            queue_data.setdefault("batches", []).insert(0, {
+                "batch_id": batch_id,
+                "title": args.batch_title.strip() or f"夜巡批次 {ts_tag}（共 {added_count} 集）",
+                "focus": focus_val,
+                "total_items": added_count,
+                "created_at": now_iso(),
+            })
+            queue_data["updatedAt"] = now_iso()
+            queue_data["ready_count"] = sum(1 for it in queue_data["items"] if it.get("status") == "ready")
+            queue_data["done_count"] = sum(1 for it in queue_data["items"] if it.get("status") == "done")
+            queue_path.write_text(json.dumps(queue_data, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[merge] Merged {added_count} packed video bundle(s) into {queue_path}.")
+        return
 
     cookie_dict = load_cookie_from_env()
     s = create_bili_session(cookie_dict)
@@ -844,17 +904,42 @@ def main():
         s, mixin_key, args.targets, explicit_focus=args.focus, max_items=args.max_items
     )
     if not parsed_items:
+        if args.plan_shards_out:
+            Path(args.plan_shards_out).write_text(json.dumps({"focus": focus, "shards": []}, ensure_ascii=False), encoding="utf-8")
         print("[pack] No valid Bilibili targets found in input.")
         return
 
-    ts_tag = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y%m%d_%H%M%S")
-    batch_id = f"batch_{ts_tag}"
     existing_ready_keys = {
         (it["bvid"], int(it.get("page", 1)))
         for it in queue_data.get("items", [])
         if it.get("status") == "ready"
     }
 
+    if args.plan_shards_out:
+        filtered = [
+            it for it in parsed_items
+            if args.force or (it["bvid"], int(it["page"])) not in existing_ready_keys
+        ]
+        n_shards = min(max(1, args.shards), max(1, len(filtered)))
+        shards_out = []
+        if filtered:
+            for s_idx in range(n_shards):
+                chunk = filtered[s_idx::n_shards]
+                if chunk:
+                    tokens = " ".join(
+                        f"{c['bvid']}?p={c['page']}" if int(c["page"]) > 1 else c["bvid"]
+                        for c in chunk
+                    )
+                    shards_out.append({"shard": s_idx, "targets": tokens})
+        Path(args.plan_shards_out).write_text(
+            json.dumps({"focus": focus, "total": len(filtered), "shards": shards_out}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        print(f"[plan] Planned {len(filtered)} video(s) across {len(shards_out)} parallel shard(s).")
+        return
+
+    ts_tag = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y%m%d_%H%M%S")
+    batch_id = f"batch_{ts_tag}"
     base_dl = f"https://github.com/{args.repo}/releases/download/{args.release_tag}"
     to_pack: list[tuple[int, str, int, str]] = []
     for idx, entry in enumerate(parsed_items, 1):
@@ -878,7 +963,7 @@ def main():
             return (idx, bvid, page_no, job_id, None)
 
     results: list[tuple[int, str, int, str, dict[str, Any] | None]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(args.workers, 4))) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(args.workers, 8))) as pool:
         for res_item in pool.map(_worker, to_pack):
             results.append(res_item)
 

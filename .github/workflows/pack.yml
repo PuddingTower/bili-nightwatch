@@ -35,7 +35,119 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  pack_and_enqueue:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      has_work: ${{ steps.plan.outputs.has_work }}
+      focus: ${{ steps.plan.outputs.focus }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install requests & cryptography
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-requests python3-pil python3-numpy python3-cryptography
+
+      - name: Ensure media-inbox Release exists & plan parallel shards
+        id: plan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BILI_COOKIE_JSON: ${{ secrets.BILI_COOKIE_JSON }}
+          COOKIE_ADMIN_PAT: ${{ secrets.COOKIE_ADMIN_PAT }}
+          IN_TARGETS: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.targets || inputs.targets }}
+          IN_FOCUS: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.focus || inputs.focus }}
+          IN_FORCE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.force || inputs.force }}
+        run: |
+          gh release view media-inbox >/dev/null 2>&1 || \
+            gh release create media-inbox --title "BiliNightWatch Media Inbox" --notes "Temporary multimodal video bundles for Gemini Task consumption."
+          FORCE_FLAG=""
+          if [ "$IN_FORCE" = "true" ] || [ "$IN_FORCE" = "True" ]; then
+            FORCE_FLAG="--force"
+          fi
+          python3 scripts/bili_packer.py \
+            --targets "$IN_TARGETS" \
+            --focus "$IN_FOCUS" \
+            --max-items 45 \
+            --shards 8 \
+            --plan-shards-out /tmp/plan.json \
+            --refreshed-cookie-out /tmp/refreshed_bili_cookie.json \
+            $FORCE_FLAG
+          if [ -n "$COOKIE_ADMIN_PAT" ] && [ -s /tmp/refreshed_bili_cookie.json ]; then
+            GH_TOKEN="$COOKIE_ADMIN_PAT" gh secret set BILI_COOKIE_JSON -R "${{ github.repository }}" < /tmp/refreshed_bili_cookie.json
+            rm -f /tmp/refreshed_bili_cookie.json
+          fi
+          python3 - << 'PY'
+          import json, os
+          plan = json.load(open("/tmp/plan.json", encoding="utf-8"))
+          shards = plan.get("shards") or []
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"has_work={'true' if shards else 'false'}\n")
+              out.write(f"matrix={json.dumps({'include': shards}, ensure_ascii=False)}\n")
+              out.write(f"focus={plan.get('focus', '').replace(chr(10), ' ')}\n")
+          PY
+
+  pack_shard:
+    needs: plan
+    if: needs.plan.outputs.has_work == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install ffmpeg & Python binaries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-requests python3-pil python3-numpy python3-cryptography
+
+      - name: Pack shard ${{ matrix.shard }}
+        env:
+          BILI_COOKIE_JSON: ${{ secrets.BILI_COOKIE_JSON }}
+          SHARD_TARGETS: ${{ matrix.targets }}
+          SHARD_FOCUS: ${{ needs.plan.outputs.focus }}
+        run: |
+          python3 scripts/bili_packer.py \
+            --targets "$SHARD_TARGETS" \
+            --focus "$SHARD_FOCUS" \
+            --repo "${{ github.repository }}" \
+            --release-tag "media-inbox" \
+            --out-dir "/tmp/shard_assets" \
+            --workers 4 \
+            --force
+
+      - name: Upload MP4 & keyframe bundles to media-inbox Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          shopt -s nullglob
+          FILES=(/tmp/shard_assets/*)
+          if [ ${#FILES[@]} -gt 0 ]; then
+            for attempt in 1 2 3; do
+              gh release upload media-inbox "${FILES[@]}" --clobber && break
+              sleep $((attempt * 3))
+            done
+          fi
+          mkdir -p /tmp/shard_metas
+          cp /tmp/shard_assets/*_meta.json /tmp/shard_metas/ 2>/dev/null || true
+
+      - name: Upload shard metadata artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-metas-${{ matrix.shard }}
+          path: /tmp/shard_metas/*_meta.json
+          if-no-files-found: ignore
+
+  finalize:
+    needs: [plan, pack_shard]
+    if: always() && needs.plan.outputs.has_work == 'true' && (needs.pack_shard.result == 'success' || needs.pack_shard.result == 'failure')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -47,75 +159,38 @@ jobs:
           ref: main
           fetch-depth: 5
 
-      - name: Set up Python & dependencies (fast apt binaries)
+      - name: Download all shard metadata artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shard-metas-*
+          path: /tmp/all_metas
+
+      - name: Merge queue, rebuild PWA site_data.js & commit
+        env:
+          IN_FOCUS: ${{ needs.plan.outputs.focus }}
+          IN_TITLE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.batch_title || inputs.batch_title }}
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg python3-requests python3-pil python3-numpy python3-cryptography
-
-      - name: Run BiliNightWatch Packer
-        env:
-          BILI_COOKIE_JSON: ${{ secrets.BILI_COOKIE_JSON }}
-          IN_TARGETS: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.targets || inputs.targets }}
-          IN_FOCUS: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.focus || inputs.focus }}
-          IN_TITLE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.batch_title || inputs.batch_title }}
-          IN_FORCE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.force || inputs.force }}
-        run: |
-          FORCE_FLAG=""
-          if [ "$IN_FORCE" = "true" ] || [ "$IN_FORCE" = "True" ]; then
-            FORCE_FLAG="--force"
-          fi
+          sudo apt-get install -y -qq python3-requests python3-pil python3-numpy
           python3 scripts/bili_packer.py \
-            --targets "$IN_TARGETS" \
+            --targets "NONE" \
             --focus "$IN_FOCUS" \
             --batch-title "$IN_TITLE" \
             --repo "${{ github.repository }}" \
             --release-tag "media-inbox" \
-            --out-dir "/tmp/bili_pack_assets" \
-            --max-items 40 \
-            --workers 4 \
-            --refreshed-cookie-out "/tmp/refreshed_bili_cookie.json" \
-            $FORCE_FLAG
-
-      - name: Persist auto-refreshed Bilibili cookie if renewed
-        if: env.COOKIE_ADMIN_PAT != ''
-        env:
-          COOKIE_ADMIN_PAT: ${{ secrets.COOKIE_ADMIN_PAT }}
-          GH_TOKEN: ${{ secrets.COOKIE_ADMIN_PAT }}
-        run: |
-          if [ -s /tmp/refreshed_bili_cookie.json ]; then
-            gh secret set BILI_COOKIE_JSON -R "${{ github.repository }}" < /tmp/refreshed_bili_cookie.json
-            rm -f /tmp/refreshed_bili_cookie.json
-            echo "[auth] Persisted auto-refreshed BILI_COOKIE_JSON secret."
-          fi
-
-      - name: Upload packed MP4 & keyframe assets to media-inbox Release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          shopt -s nullglob
-          FILES=(/tmp/bili_pack_assets/*)
-          if [ ${#FILES[@]} -gt 0 ]; then
-            gh release view media-inbox >/dev/null 2>&1 || \
-              gh release create media-inbox --title "BiliNightWatch Media Inbox" --notes "Temporary multimodal video bundles for Gemini Task consumption (auto-cleaned upon completion)."
-            gh release upload media-inbox "${FILES[@]}" --clobber
-          else
-            echo "[pack] No new assets to upload."
-          fi
-
-      - name: Rebuild PWA site_data.js & commit queue
-        run: |
+            --merge-metas-dir "/tmp/all_metas"
           python3 scripts/apply_reports.py --rebuild-only
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/queue.json data/reports_bundle.json data/site_data.js
           if ! git diff --cached --quiet; then
-            git commit -m "chore(queue): enqueue packed Bilibili video bundle(s)"
+            git commit -m "chore(queue): enqueue parallel-packed Bilibili video bundles"
             git pull --rebase origin main
             git push origin main
           fi
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: "."
 
