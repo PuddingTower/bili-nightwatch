@@ -1,0 +1,36 @@
+目标：把 UP 主「趋势耿鬼」的《趋势交易系统 2.0（轮回化势诀）》全部 12 集视频**逐一从头到尾完整看完、听完并深度拆解完毕**，每一集单独产出一份详尽精读报告存入我的 Google 云端硬盘（Google Docs），全部 12 集看完后再产出一份《2.0 轮回化势诀完整拆解手册》存入云端硬盘。
+
+安全与免风控铁律（必须严格遵守）：
+1. 严禁直接访问 `bilibili.com` 网页或调用 B 站接口（避免触发 `-352` 风控或登录拦截）；严禁读取任何 Cookie、token 或密钥文件；严禁开启任何文档共享（所有新建 Google Docs 必须保持私有）。
+2. 以下全部 12 集的完整高清视听流（`1.5fps + 16kHz 完整语音` `.mp4`，完整覆盖全片时长）、12 张原画关键帧压缩包与弹幕/热评元数据，均已在云端预压制就绪，统一通过以下公开免鉴权地址直接 `curl -fsSL` 下载到 `/tmp/`：
+   - 完整视听视频：`https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_<BVID>_p1.mp4`
+   - 12张原画关键帧：`https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_<BVID>_p1_keyframes.tar.gz`
+   - 标题/简介/弹幕/热评：`https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_<BVID>_p1_meta.json`
+
+待逐一精读的《趋势交易系统 2.0（轮回化势诀）》全 12 集清单：
+- EP01 | `BV1BPszznEer` (24:43) | 【交易系统2.0】1. 如何利用大趋势盈利，交易技术真的重要吗。（轮回化势诀第1期）
+- EP02 | `BV1jn1wB2EXH` (23:23) | 【交易系统2.0】2. 你愿意为长期稳定赚钱，放弃哪些东西。（轮回化势诀第2期）
+- EP03 | `BV1yC2KBgEtY` (30:03) | 【交易系统2.0】3. 格局赚得更多，还是小偷小摸更多。（轮回化势诀第3期）
+- EP04 | `BV1jJC9BHEN6` (39:26) | 【交易系统2.0】4. 如何更好盈利，灵活变通还是有所坚持。（轮回化势诀第4期）
+- EP05 | `BV1yEUKB5EUU` (36:17) | 【交易系统2.0】5. 长期稳定盈利更爽，还是预测抄底更爽。（轮回化势诀第5期）
+- EP06 | `BV1JYmwBxEhQ` (28:44) | 【交易系统2.0】6. 尽量多赚与尽量少亏，长期坚持哪一点更有优势。（轮回化势诀第6期）
+- EP07 | `BV1gimqBgEMf` (31:58) | 【交易系统2.0】7. 让人最爽的一种形态突破：反手。（轮回化势诀第7期）
+- EP08 | `BV1fBBcBfELT` (39:25) | 【交易系统2.0】8. 浮盈加仓，一把亏光还是逆天改命。（轮回化势诀第8期）
+- EP09 | `BV1SZc3zKEZn` (24:37) | 【交易系统2.0】9. 股池专题，趋势如何选股、分类、长期跟踪。（轮回化势诀第9期）
+- EP10 | `BV1ukXSBpEEQ` (29:34) | 【交易系统2.0】10. 买卖点规范化。（轮回化势诀第10期）
+- EP11 | `BV1KkZcBdEn1` (28:57) | 【交易系统2.0】11. 标准化开仓，过滤情绪化交易。（轮回化势诀第11期）
+- EP12 | `BV1B63z6BEgs` (35:23) | 【交易系统2.0】12. 最后一期，来洗脑
+
+执行规程（必须逐集看透，严禁跳集、合并敷衍或仅凭标题脑补）：
+1. 分 4 波推进（每波派出 3 个独立并行子 Agent，分别负责 EP01-03、EP04-06、EP07-09、EP10-12；**每个子 Agent 只专注精看 1 集**）：
+   - 下载该集的 `.mp4`、`_keyframes.tar.gz`（解压）与 `_meta.json`；
+   - **原生全模态完整观看 `.mp4` 视频画面帧与全程语音口述**，逐帧核对画面中的同花顺全A大盘阀门、九宫格股池分类结构、反手形态图例、浮盈加仓与净值回撤推演表、买卖点规范化图示及标准化开仓检查单；
+   - 每看完 1 集，立即在我的 Google Docs 新建一篇私有详尽精读文档，标题严格命名为：
+     `【耿鬼交易系统2.0精读】EP<序号>_<简短标题>_<BVID>`
+     正文必须包含：① 本集核心命题与相对于 1.0 的进化点；② 全片逐段 `MM:SS` 时间轴精读；③ 画面图表/K线标注/统计对比数据完整还原；④ 可执行规则与量化阈值提炼（大势总仓位阀门、九宫格分类跟踪、反手定义、浮盈加仓利弊边界、标准化开平仓条件）；⑤ 评论/弹幕补充洞察与实战易错点。
+   - 同时新建同步索引私有 Google Doc，标题严格为 `BiliNightWatch_Report_ep_<BVID>_p1`，正文仅写入纯 JSON（`{"kind":"video_report","job_id":"ep_<BVID>_p1","batch_id":"genggui_2_0","bvid":"<BVID>","title":"<完整标题>","owner":"趋势耿鬼","url":"https://www.bilibili.com/video/<BVID>","duration_sec":<秒数>,"one_liner":"...","key_takeaways":[...],"timeline_notes":[{"timestamp":"MM:SS","topic":"...","detail":"...","visual_evidence":"..."}],"visual_board_details":[...],"deep_analysis":"...","blindspots_or_risks":[...]}`），并将 `ep_<BVID>_p1` 追加写入 `/working_dir/bili_nightwatch_done.txt`。
+2. 全部 12 集单集文档写入云盘后，综合 12 集内容在 Google Docs 新建总报告：
+   `【耿鬼交易体系总纲】2.0_轮回化势诀_全12集完整拆解手册`
+   完整汇总 2.0 轮回化势诀从「单票技术」升级为「大盘择时阀门 + 3×3 九宫格股池跟踪 + 规范化买卖点 + 标准化仓位控制 + 反手与加仓取舍」的全套 SOP，并与 1.0 做逐项对比，同步写入 `BiliNightWatch_Report_Batch_genggui_2_0`（`"kind":"batch_summary"`）。
+
+完成后在对话中列出全部 12 集单集 Google Docs 与 2.0 总纲手册的标题及链接汇总。

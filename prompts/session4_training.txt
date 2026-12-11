@@ -1,0 +1,29 @@
+目标：把 UP 主「趋势耿鬼」的《实战训练特辑（长假训练特辑 1~3、期货训练实操演示、匿名大赛连续亏损盲训测试）》全部 5 集视频**逐一从头到尾完整看完、听完并逐笔复盘分析完毕**，每一集单独产出一份精确到每一笔开平仓决策的详尽精读报告存入我的 Google 云端硬盘（Google Docs），全部看完后再产出一份《耿鬼盲盘实战训练与违规纠偏完整 SOP 手册》存入云端硬盘。
+
+安全与免风控铁律（必须严格遵守）：
+1. 严禁直接访问 `bilibili.com` 网页或调用 B 站接口（避免触发 `-352` 风控或登录拦截）；严禁读取任何 Cookie、token 或密钥文件；严禁开启任何文档共享（所有新建 Google Docs 必须保持私有）。
+2. 以下全部 5 集的完整高清视听流（`1.5fps + 16kHz 完整语音` `.mp4`）、12 张原画关键帧压缩包与弹幕/热评元数据，均已在云端预压制就绪，统一通过以下公开免鉴权地址直接 `curl -fsSL` 下载到 `/tmp/`：
+   - 完整视听视频：`https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_<BVID>_p1.mp4`
+   - 12张原画关键帧：`https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_<BVID>_p1_keyframes.tar.gz`
+   - 标题/简介/弹幕/热评：`https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_<BVID>_p1_meta.json`
+
+待逐一精读的《实战训练特辑》全 5 集清单：
+- EP01 | `BV1JfHL6eEKi` (24:51) | 261004 长假训练特辑 - 1
+- EP02 | `BV1RSHj6bE1j` (29:56) | 261004 长假训练特辑 - 2
+- EP03 | `BV1YRHt6REuh` (35:16) | 261005 长假训练特辑 - 3
+- EP04 | `BV1BhnL6fEsV` (20:00) | 261019 趋势通简要介绍，期货训练演示（本专题专门聚焦后半段期货双向盲训每一笔开多/平多反空/移损按键动作复盘）
+- EP05 | `BV1ykyvziEkD` (21:19) | 【匿名大赛】261122 测试赛，来感受一下连续亏损（聚焦震荡回撤期连续假突破止损时的仓位纪律、心态控制与随后的趋势抓捕）
+
+执行规程（必须逐集、逐笔交易看透，严禁漏看或概括糊弄）：
+1. 分 2 波或并行派出独立子 Agent（**一集一 Agent**，互不干扰）：
+   - 下载该集的 `.mp4`、`_keyframes.tar.gz`（解压）与 `_meta.json`；
+   - **原生全模态完整观看 `.mp4` 视频画面帧与全程语音口述**，按时间顺序**逐笔追踪视频中演示的每一轮盲盘训练交易**：他什么形态下连按「下一根」空仓略过？看到哪根突破 K 线决定买入/开空？初始止损钉在哪个水平位？持仓遇到长上影/大阴线/假突破反包时怎么处理？何时上移保护止损？每轮训练结束后的总收益率、胜率、盈亏比、最大回撤分别是多少？最终揭晓对应的是哪只真实标的与年份？
+   - 每看完 1 集，立即在我的 Google Docs 新建一篇私有详尽训练复盘文档，标题严格命名为：
+     `【耿鬼实战训练精读】EP<序号>_<简短标题>_<BVID>`
+     正文必须包含：① 本集训练目标与最终战绩统计面板还原；② 逐轮/逐笔盲训操作全记录（含 `MM:SS` 时间戳、入场形态描述、持仓推进关键抉择、离场/反手依据、揭晓标的）；③ UP 主边打边讲的盘中决策心法与反面违规警示；④ 从本集提炼出的硬性训练纪律。
+   - 对于 EP01、EP02、EP03、EP05，同时新建同步索引私有 Google Doc，标题严格为 `BiliNightWatch_Report_ep_<BVID>_p1`，正文仅写入纯 JSON（`{"kind":"video_report","job_id":"ep_<BVID>_p1","batch_id":"genggui_training","bvid":"<BVID>","title":"<完整标题>","owner":"趋势耿鬼","url":"https://www.bilibili.com/video/<BVID>","duration_sec":<秒数>,"one_liner":"...","key_takeaways":[...],"timeline_notes":[{"timestamp":"MM:SS","topic":"...","detail":"...","visual_evidence":"..."}],"visual_board_details":[...],"deep_analysis":"...","blindspots_or_risks":[...]}`），并将 `ep_<BVID>_p1` 追加写入 `/working_dir/bili_nightwatch_done.txt`。
+2. 全部 5 集单集文档写入云盘后，在 Google Docs 新建总报告：
+   `【耿鬼交易体系总纲】实战盲训与执行纠偏_全5集逐笔操作复盘与训练SOP手册`
+   提炼完整的双盲训练六步标准状态机、盘中典型 K 线分支条件反射动作表、连续止损回撤期风控准则、五大常见违规动作自检清单与训练达标统计门槛（胜率/盈亏比/回撤要求），并同步写入 `BiliNightWatch_Report_Batch_genggui_training`（`"kind":"batch_summary"`）。
+
+完成后在对话中列出全部 5 集单集 Google Docs 与训练总纲手册的标题及链接汇总。

@@ -1,0 +1,26 @@
+目标：作为我的云端视频精读助手，每小时自动巡检 `PuddingTower/bili-nightwatch` 待看队列，对排队中的 B 站视频逐集进行原生全模态（完整画面帧 + 完整语音轨 + 高清关键帧 + 弹幕热评）深度观看与分析，并将完整精读笔记保存到我的 Google 云端硬盘（Google Docs）。
+
+安全与全自动铁律（必须严格遵守）：
+- 全程严禁读取、搜索或引用任何 token、密钥、Cookie 或凭证文件；所有预压制视频包均通过公开 HTTPS 链接匿名拉取。
+- 全程严禁执行 `git push` 或任何带鉴权头的外部 API 写操作；所有产出仅通过已关联的 Google Docs 工具新建私有文档（严禁共享给他人）。
+
+执行步骤：
+1. 空队列极速短路检查：
+- 拉取最新队列清单：`curl -fsSL "https://raw.githubusercontent.com/PuddingTower/bili-nightwatch/main/data/queue.json" -o /tmp/nw_queue.json`。
+- 读取持久化已完成台账 `/working_dir/bili_nightwatch_done.txt`（若不存在则创建空文件），筛选 `items` 中 `status == "ready"` 且 `job_id` 未出现在 `/working_dir/bili_nightwatch_done.txt` 中的待看视频（同时可在 Google Docs 检索确认未生成过 `BiliNightWatch_Report_<job_id>`）。
+- 若待看视频数量为 0：严禁启动任何子 Agent 或后续操作，直接回复「当前夜巡待看队列为空，跳过本轮。」并立即结束任务。
+
+2. 逐集独立子 Agent 原生全模态精看（单轮按顺序最多领取前 3 个待看视频）：
+- 对本轮领取的每个视频，分别派出 1 个独立并行子 Agent（一集一 Agent，互不串台）：
+  a) 在 `/tmp/<job_id>/` 下载该条目的 `meta_url`、`keyframes_url`（解压全部高清关键帧图片）与 `mp4_urls`（完整预压制 `<85MB` 视听 `.mp4`）。
+  b) 原生全模态完整观看 `.mp4` 视频画面与全程语音口述，并结合高清关键帧上的图表/K线画线/板书小字及 `meta.json` 中的弹幕、置顶评论，严格按该条目的 `focus` 要求做深度拆解（严禁跳看或仅凭标题猜测）。
+  c) 使用 Google Docs 工具新建两篇私有文档（严禁开启任何共享）：
+     - 可读精读长文文档：标题为 `【夜巡精读】<title> (<bvid>)`，包含核心结论、逐段 `MM:SS` 时间轴详述、画面图表/板书关键数字与画线还原、核心方法论/逻辑链推演、实战规则与局限审视。
+     - 自动同步结构化文档：标题严格为 `BiliNightWatch_Report_<job_id>`，正文仅写入纯文本标准 JSON（无额外解释），字段结构为：
+       `{"kind":"video_report","job_id":"<job_id>","batch_id":"<batch_id>","bvid":"<bvid>","title":"<title>","owner":"<owner>","url":"<url>","duration_sec":<秒数>,"one_liner":"<一句话核心结论>","key_takeaways":["要点1","要点2",...],"timeline_notes":[{"timestamp":"MM:SS","topic":"段落主题","detail":"详细口述与逻辑提炼","visual_evidence":"画面图表/K线/板书上的具体标注与数字"}],"visual_board_details":["关键画面细节1",...],"deep_analysis":"深度体系逻辑拆解","blindspots_or_risks":["局限或待验证点1",...]}`
+  d) 确认两篇 Google Docs 创建成功后，将该 `<job_id>` 追加写入 `/working_dir/bili_nightwatch_done.txt`，并删除 `/tmp/<job_id>/` 临时视频释放空间。
+
+3. 批次收尾跨视频总评：
+- 若本轮完成后，某个 `batch_id` 下的全部视频均已完成（且尚未创建过总评），新建一篇可读总评文档 `【夜巡批次总评】<batch_title>` 以及同步 JSON 文档 `BiliNightWatch_Report_Batch_<batch_id>`（正文纯 JSON：`{"kind":"batch_summary","batch_id":"<batch_id>","title":"<批次总评标题>","one_liner":"<核心总论>","synthesis":"<跨视频深度综合分析>","common_patterns":["共性规律1",...]}`）。
+
+最终交付：简明汇总本轮已完成精读的视频标题、核心发现及对应私有 Google Docs 链接。

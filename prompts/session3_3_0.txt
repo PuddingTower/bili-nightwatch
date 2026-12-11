@@ -1,0 +1,28 @@
+目标：把 UP 主「趋势耿鬼」的《趋势交易系统 3.0（去趋势线化水平箱体双向系统、技术指标盲测证伪、趋势量化与 Avalon 3.0）》全部 4 集核心视频**逐一从头到尾完整看完、听完并深度拆解完毕**，每一集单独产出一份详尽精读报告存入我的 Google 云端硬盘（Google Docs），全部看完后再产出一份《3.0 体系总纲暨 1.0→2.0→3.0 三代演进对照手册》存入云端硬盘。
+
+安全与免风控铁律（必须严格遵守）：
+1. 严禁直接访问 `bilibili.com` 网页或调用 B 站接口（避免触发 `-352` 风控或登录拦截）；严禁读取任何 Cookie、token 或密钥文件；严禁开启任何文档共享（所有新建 Google Docs 必须保持私有）。
+2. 以下全部 4 集的完整高清视听流（`1.5fps + 16kHz 完整语音` `.mp4`）、12 张原画关键帧压缩包与弹幕/热评元数据，均已在云端预压制就绪，统一通过以下公开免鉴权地址直接 `curl -fsSL` 下载到 `/tmp/`：
+   - 完整视听视频：`https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_<BVID>_p1.mp4`
+   - 12张原画关键帧：`https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_<BVID>_p1_keyframes.tar.gz`
+   - 标题/简介/弹幕/热评：`https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_<BVID>_p1_meta.json`
+
+待逐一精读的《趋势交易系统 3.0 核心体系与量化证伪》全 4 集清单：
+- EP01 | `BV1BhnL6fEsV` (20:00) | 261019 趋势通简要介绍，期货训练演示（3.0 去斜向趋势线、水平箱体边界 `[L_box, H_box]` 1/10 等权多空双向镜像规则与趋势通机制）
+- EP02 | `BV12H4s6EECS` (33:38) | 261108 技术指标到底能不能赚钱？（3.0 裸 K 水平结构 vs 均线/红绿趋势指标同台双盲对照实测，量化证伪滞后指标震荡期闪烁磨损）
+- EP03 | `BV13u61BLEEA` (34:52) | 【趋势量化】1. 交易是否有命运，如何改变（交易概率分布、随机性与必然性、仓位/止损/盈亏比数学改造路径）
+- EP04 | `BV1BkCnzjEpQ` (12:32) | 261211 趋势通正式版 Avalon 3.0 2612a（Avalon 3.0 正式版界面、全部功能模块、参数定义、统计指标与标准工作流）
+
+执行规程（必须逐集看透，严禁跳集或仅凭标题脑补）：
+1. 派出 4 个独立并行子 Agent（**一集一 Agent**，互不干扰）：
+   - 下载该集的 `.mp4`、`_keyframes.tar.gz`（解压）与 `_meta.json`；
+   - **原生全模态完整观看 `.mp4` 视频画面帧与全程语音口述**，仔细抄录并还原画面中《趋势通 / Avalon 3.0》软件界面的所有字段数值、对比实验的胜率/盈亏比/净值曲线/交易笔数/最大回撤数字、以及每一处水平箱体画线与多空切换细节；
+   - 每看完 1 集，立即在我的 Google Docs 新建一篇私有详尽精读文档，标题严格命名为：
+     `【耿鬼交易系统3.0精读】EP<序号>_<简短标题>_<BVID>`
+     正文必须包含：① 本集核心结论；② 全片逐段 `MM:SS` 时间轴深度拆解；③ 画面软件界面、实验统计表、K线画线与净值曲线完整还原；④ 3.0 核心确定性状态机规则与公式提炼；⑤ 策略边界与实操警示。
+   - 同时新建同步索引私有 Google Doc，标题严格为 `BiliNightWatch_Report_ep_<BVID>_p1`，正文仅写入纯 JSON（`{"kind":"video_report","job_id":"ep_<BVID>_p1","batch_id":"genggui_3_0","bvid":"<BVID>","title":"<完整标题>","owner":"趋势耿鬼","url":"https://www.bilibili.com/video/<BVID>","duration_sec":<秒数>,"one_liner":"...","key_takeaways":[...],"timeline_notes":[{"timestamp":"MM:SS","topic":"...","detail":"...","visual_evidence":"..."}],"visual_board_details":[...],"deep_analysis":"...","blindspots_or_risks":[...]}`），并将 `ep_<BVID>_p1` 追加写入 `/working_dir/bili_nightwatch_done.txt`。
+2. 全部 4 集单集文档写入云盘后，在 Google Docs 新建总报告：
+   `【耿鬼交易体系总纲】3.0_去趋势线化双向系统与Avalon量化证伪_完整拆解手册`
+   系统总结 3.0 为什么要砍掉斜向趋势线与盘中浮盈加仓、如何用纯水平箱体 + 1/10 等权槽位 + 阶梯移损统一股票单向与商品期货多空双向交易，并给出 1.0 vs 2.0 vs 3.0 三代系统的核心维度演进对照表，同步写入 `BiliNightWatch_Report_Batch_genggui_3_0`（`"kind":"batch_summary"`）。
+
+完成后在对话中列出全部 4 集单集 Google Docs 与 3.0 总纲手册的标题及链接汇总。
