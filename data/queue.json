@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T00:38:52+08:00",
+  "updatedAt": "2026-12-12T00:39:15+08:00",
   "ready_count": 9,
   "done_count": 23,
   "batches": [
@@ -60,7 +60,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1BhnL6fEsV_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": "2026-12-12T00:23:47+08:00"
+      "completed_at": "2026-12-12T00:39:15+08:00"
     },
     {
       "job_id": "ep_BV1yEUKB5EUU_p1",
@@ -360,7 +360,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1BkCnzjEpQ_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": "2026-12-12T00:18:47+08:00"
+      "completed_at": "2026-12-12T00:39:15+08:00"
     },
     {
       "job_id": "ep_BV1fBBcBfELT_p1",
@@ -585,7 +585,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1jn1wB2EXH_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": "2026-12-12T00:18:47+08:00"
+      "completed_at": "2026-12-12T00:39:15+08:00"
     },
     {
       "job_id": "ep_BV1ukXSBpEEQ_p1",
@@ -710,7 +710,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1yC2KBgEtY_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": "2026-12-12T00:18:47+08:00"
+      "completed_at": "2026-12-12T00:39:15+08:00"
     },
     {
       "job_id": "ep_BV1B63z6BEgs_p1",
