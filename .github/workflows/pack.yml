@@ -149,9 +149,6 @@ jobs:
     needs: [plan, pack_shard]
     if: always() && needs.plan.outputs.has_work == 'true' && (needs.pack_shard.result == 'success' || needs.pack_shard.result == 'failure')
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -194,6 +191,15 @@ jobs:
         with:
           path: "."
 
+  deploy_pages:
+    needs: finalize
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for artifact index consistency
+        run: sleep 3
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

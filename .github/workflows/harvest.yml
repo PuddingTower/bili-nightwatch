@@ -17,9 +17,6 @@ concurrency:
 jobs:
   harvest_and_publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -67,6 +64,15 @@ jobs:
         with:
           path: "."
 
+  deploy_pages:
+    needs: harvest_and_publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for artifact index consistency
+        run: sleep 3
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
