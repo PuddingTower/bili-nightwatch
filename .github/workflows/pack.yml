@@ -1,0 +1,122 @@
+name: Pack Bilibili Videos
+
+on:
+  repository_dispatch:
+    types: [bili-nightwatch-enqueue]
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "B站链接 / BV号 / 合集 / uid:MID:latest=N（多个用空格或逗号分隔）"
+        required: true
+        type: string
+      focus:
+        description: "自定义分析重点（可选）"
+        required: false
+        default: ""
+        type: string
+      batch_title:
+        description: "批次名称（可选）"
+        required: false
+        default: ""
+        type: string
+      force:
+        description: "即使已在队列中也强制重排"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: bili-nightwatch-state
+  cancel-in-progress: false
+
+jobs:
+  pack_and_enqueue:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 5
+
+      - name: Set up Python & dependencies
+        run: |
+          which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python3 -m pip install --quiet requests pillow numpy cryptography
+
+      - name: Run BiliNightWatch Packer
+        env:
+          BILI_COOKIE_JSON: ${{ secrets.BILI_COOKIE_JSON }}
+          IN_TARGETS: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.targets || inputs.targets }}
+          IN_FOCUS: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.focus || inputs.focus }}
+          IN_TITLE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.batch_title || inputs.batch_title }}
+          IN_FORCE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.force || inputs.force }}
+        run: |
+          FORCE_FLAG=""
+          if [ "$IN_FORCE" = "true" ] || [ "$IN_FORCE" = "True" ]; then
+            FORCE_FLAG="--force"
+          fi
+          python3 scripts/bili_packer.py \
+            --targets "$IN_TARGETS" \
+            --focus "$IN_FOCUS" \
+            --batch-title "$IN_TITLE" \
+            --repo "${{ github.repository }}" \
+            --release-tag "media-inbox" \
+            --out-dir "/tmp/bili_pack_assets" \
+            --refreshed-cookie-out "/tmp/refreshed_bili_cookie.json" \
+            $FORCE_FLAG
+
+      - name: Persist auto-refreshed Bilibili cookie if renewed
+        if: env.COOKIE_ADMIN_PAT != ''
+        env:
+          COOKIE_ADMIN_PAT: ${{ secrets.COOKIE_ADMIN_PAT }}
+          GH_TOKEN: ${{ secrets.COOKIE_ADMIN_PAT }}
+        run: |
+          if [ -s /tmp/refreshed_bili_cookie.json ]; then
+            gh secret set BILI_COOKIE_JSON -R "${{ github.repository }}" < /tmp/refreshed_bili_cookie.json
+            rm -f /tmp/refreshed_bili_cookie.json
+            echo "[auth] Persisted auto-refreshed BILI_COOKIE_JSON secret."
+          fi
+
+      - name: Upload packed MP4 & keyframe assets to media-inbox Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          shopt -s nullglob
+          FILES=(/tmp/bili_pack_assets/*)
+          if [ ${#FILES[@]} -gt 0 ]; then
+            gh release view media-inbox >/dev/null 2>&1 || \
+              gh release create media-inbox --title "BiliNightWatch Media Inbox" --notes "Temporary multimodal video bundles for Gemini Task consumption (auto-cleaned upon completion)."
+            gh release upload media-inbox "${FILES[@]}" --clobber
+          else
+            echo "[pack] No new assets to upload."
+          fi
+
+      - name: Rebuild PWA site_data.js & commit queue
+        run: |
+          python3 scripts/apply_reports.py --rebuild-only
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/queue.json data/reports_bundle.json data/site_data.js
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(queue): enqueue packed Bilibili video bundle(s)"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

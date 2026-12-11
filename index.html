@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="夜巡看片" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>B站云端夜巡阅览室 · BiliNightWatch</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f6;
+      --border: #e2e6ee;
+      --text: #141821;
+      --muted: #5e6878;
+      --accent: #0b6bcb;
+      --accent-soft: #e7f1fc;
+      --ok: #137333;
+      --ok-bg: #e6f4ea;
+      --wait: #b06000;
+      --wait-bg: #fef7e0;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1017;
+        --surface: #141a24;
+        --surface-alt: #1c2432;
+        --border: #283244;
+        --text: #e7ecf3;
+        --muted: #94a0b4;
+        --accent: #58a6ff;
+        --accent-soft: #172a45;
+        --ok: #4cc38a;
+        --ok-bg: #132d22;
+        --wait: #f5a623;
+        --wait-bg: #2e2210;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 7px; }
+    .brand h1 { font-size: 16px; font-weight: 700; margin: 0; }
+    .brand span { font-size: 12px; color: var(--muted); }
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .pill.ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+    .pill.wait { background: var(--wait-bg); color: var(--wait); border-color: transparent; }
+    .layout {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: calc(100vh - 58px);
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    aside {
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px;
+      overflow-y: auto;
+    }
+    @media (max-width: 900px) {
+      aside { border-right: none; border-bottom: 1px solid var(--border); max-height: 360px; }
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin: 12px 4px 8px;
+    }
+    .section-label:first-child { margin-top: 2px; }
+    .item-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .item-card:hover { background: var(--surface-alt); }
+    .item-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .item-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+    }
+    main {
+      padding: 24px 28px 56px;
+      overflow-y: auto;
+    }
+    @media (max-width: 640px) {
+      main { padding: 16px 14px 44px; }
+    }
+    .report-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      max-width: 920px;
+    }
+    @media (max-width: 640px) {
+      .report-box { padding: 16px; }
+    }
+    .report-header h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      line-height: 1.35;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .meta-bar a:hover { text-decoration: underline; }
+    .one-liner {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 10px 10px 0;
+      font-size: 14.5px;
+      font-weight: 500;
+    }
+    h3 {
+      font-size: 15px;
+      margin: 22px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    ul.clean, ol.clean {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+    ul.clean li, ol.clean li {
+      margin-bottom: 7px;
+      font-size: 14px;
+    }
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .tl-row {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .tl-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .ts-badge {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .ts-badge:hover { opacity: 0.88; }
+    .tl-topic { font-weight: 700; }
+    .tl-visual {
+      margin-top: 5px;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-left: 10px;
+      border-left: 2px solid var(--border);
+    }
+    .deep-text {
+      font-size: 14px;
+      white-space: pre-line;
+    }
+    .empty-guide {
+      padding: 20px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      max-width: 760px;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      padding: 2px 6px;
+      background: var(--surface-alt);
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="./assets/icon.svg" alt="icon" />
+      <div>
+        <h1>B站云端夜巡阅览室</h1>
+        <span id="updated-at">云端定时队列 · Gemini Carbon 全模态逐集精读</span>
+      </div>
+    </div>
+    <div class="stats">
+      <span class="pill ok" id="stat-done">已看完 0</span>
+      <span class="pill wait" id="stat-ready">待观看 0</span>
+      <button class="pill" id="refresh-btn" style="cursor:pointer;">刷新数据</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar"></aside>
+    <main id="content"></main>
+  </div>
+
+  <script src="./data/site_data.js"></script>
+  <script>
+    const state = {
+      data: window.BILI_NIGHTWATCH_DATA || { queue: { items: [], batches: [] }, reports: [], batchSummaries: [] },
+      selectedKey: null,
+    };
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function timeJumpUrl(baseUrl, ts) {
+      if (!baseUrl) return "#";
+      const m = String(ts || "").match(/(?:(\d+):)?(\d{1,2}):(\d{2})/);
+      if (!m) return baseUrl;
+      const sec = Number(m[1] || 0) * 3600 + Number(m[2] || 0) * 60 + Number(m[3] || 0);
+      return baseUrl + (baseUrl.includes("?") ? "&" : "?") + "t=" + sec;
+    }
+
+    function fmtDur(sec) {
+      const n = Number(sec || 0);
+      if (!n) return "";
+      const m = Math.floor(n / 60), s = n % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    async function reloadFresh() {
+      try {
+        const [qRes, bRes] = await Promise.all([
+          fetch("./data/queue.json?t=" + Date.now()),
+          fetch("./data/reports_bundle.json?t=" + Date.now()),
+        ]);
+        if (qRes.ok && bRes.ok) {
+          const queue = await qRes.json();
+          const bundle = await bRes.json();
+          state.data = {
+            generatedAt: bundle.updatedAt || queue.updatedAt,
+            queue,
+            reports: bundle.reports || [],
+            batchSummaries: bundle.batchSummaries || [],
+          };
+          render();
+        }
+      } catch (_) {}
+    }
+
+    function render() {
+      const { queue, reports, batchSummaries, generatedAt } = state.data;
+      const items = (queue && queue.items) || [];
+      const readyItems = items.filter((x) => x.status === "ready");
+      const doneCount = reports.length;
+
+      document.getElementById("stat-done").textContent = `已看完 ${doneCount}`;
+      document.getElementById("stat-ready").textContent = `待观看 ${readyItems.length}`;
+      if (generatedAt) {
+        document.getElementById("updated-at").textContent = `最近同步：${generatedAt}`;
+      }
+
+      if (!state.selectedKey) {
+        if (batchSummaries.length > 0) state.selectedKey = "batch:" + batchSummaries[0].batch_id;
+        else if (reports.length > 0) state.selectedKey = "rep:" + (reports[0].job_id || reports[0].bvid);
+        else if (readyItems.length > 0) state.selectedKey = "queue:" + readyItems[0].job_id;
+      }
+
+      const sb = [];
+      if (batchSummaries.length > 0) {
+        sb.push(`<div class="section-label">跨视频批次总评 (${batchSummaries.length})</div>`);
+        for (const bs of batchSummaries) {
+          const key = "batch:" + bs.batch_id;
+          sb.push(`
+            <div class="item-card ${state.selectedKey === key ? "active" : ""}" data-key="${esc(key)}">
+              <div class="item-title">${esc(bs.title || ("批次总评 " + bs.batch_id))}</div>
+              <div class="item-meta">
+                <span class="tag">总评汇总</span>
+                <span>${esc((bs.analyzed_at || "").slice(0, 16))}</span>
+              </div>
+            </div>
+          `);
+        }
+      }
+
+      sb.push(`<div class="section-label">已完成单集精读 (${reports.length})</div>`);
+      if (reports.length === 0) {
+        sb.push(`<div style="font-size:12.5px;color:var(--muted);padding:4px 6px 10px;">暂无已完成的视频报告</div>`);
+      }
+      for (const r of reports) {
+        const id = r.job_id || r.bvid;
+        const key = "rep:" + id;
+        sb.push(`
+          <div class="item-card ${state.selectedKey === key ? "active" : ""}" data-key="${esc(key)}">
+            <div class="item-title">${esc(r.title || r.bvid)}</div>
+            <div class="item-meta">
+              <span>${esc(r.owner || r.bvid)}</span>
+              <span class="tag">${esc(r.bvid || "")}</span>
+            </div>
+          </div>
+        `);
+      }
+
+      if (readyItems.length > 0) {
+        sb.push(`<div class="section-label">云端排队待观看 (${readyItems.length})</div>`);
+        for (const q of readyItems) {
+          const key = "queue:" + q.job_id;
+          sb.push(`
+            <div class="item-card ${state.selectedKey === key ? "active" : ""}" data-key="${esc(key)}">
+              <div class="item-title">${esc(q.title || q.bvid)}</div>
+              <div class="item-meta">
+                <span>⏳ 待 Gemini 巡检</span>
+                <span class="tag">${esc(fmtDur(q.duration_sec) || q.bvid)}</span>
+              </div>
+            </div>
+          `);
+        }
+      }
+
+      const sidebarEl = document.getElementById("sidebar");
+      sidebarEl.innerHTML = sb.join("");
+      sidebarEl.querySelectorAll(".item-card").forEach((el) => {
+        el.addEventListener("click", () => {
+          state.selectedKey = el.getAttribute("data-key");
+          render();
+        });
+      });
+
+      const mainEl = document.getElementById("content");
+      if (!state.selectedKey) {
+        mainEl.innerHTML = `
+          <div class="empty-guide">
+            <h2 style="margin-top:0;">睡前投递使用方法</h2>
+            <ol class="clean">
+              <li>在手机或电脑打开你的私有 Google 文档 <code>BiliNightWatch_Inbox</code>。</li>
+              <li>在 <strong>=== 待看投递区 ===</strong> 粘贴任意数量的 B 站链接、BV 号、合集链接或 <code>uid:UP主ID:latest=5</code>，可附一行 <code>分析要求：...</code>。</li>
+              <li>锁屏睡觉：云端每 5 分钟自动提单压制全模态视频包，Gemini Task (Carbon) 每小时自动逐集观看并把分析报告同步回本页面与你的 Google Docs。</li>
+            </ol>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.selectedKey.startsWith("batch:")) {
+        const bid = state.selectedKey.slice(6);
+        const bs = batchSummaries.find((x) => x.batch_id === bid);
+        if (bs) {
+          const patterns = (bs.common_patterns || []).map((p) => `<li>${esc(p)}</li>`).join("");
+          mainEl.innerHTML = `
+            <div class="report-box">
+              <div class="report-header">
+                <h2>${esc(bs.title || ("批次跨视频总评 · " + bs.batch_id))}</h2>
+                <div class="meta-bar">
+                  <span>批次：<code>${esc(bs.batch_id)}</code></span>
+                  <span>完成时间：${esc(bs.analyzed_at || "")}</span>
+                </div>
+              </div>
+              <div class="one-liner">${esc(bs.one_liner || "本批次全部视频横向归纳与关键结论")}</div>
+              <h3>跨视频核心综合分析</h3>
+              <div class="deep-text">${esc(bs.synthesis || bs.summary || "")}</div>
+              ${patterns ? `<h3>共性规律与横向对比要点</h3><ul class="clean">${patterns}</ul>` : ""}
+            </div>
+          `;
+          return;
+        }
+      }
+
+      if (state.selectedKey.startsWith("queue:")) {
+        const jid = state.selectedKey.slice(6);
+        const q = readyItems.find((x) => x.job_id === jid);
+        if (q) {
+          mainEl.innerHTML = `
+            <div class="report-box">
+              <div class="report-header">
+                <h2>⏳ ${esc(q.title)}</h2>
+                <div class="meta-bar">
+                  <span>UP主：${esc(q.owner || "未知")}</span>
+                  <span>清晰度包：<code>${esc(q.quality_label || "")}</code> (${esc((q.mp4_sizes_mb || []).join("+"))} MB)</span>
+                  <a href="${esc(q.url)}" target="_blank" rel="noopener">打开 B 站原视频 ↗</a>
+                </div>
+              </div>
+              <div class="one-liner">素材已在云端压制就绪，等待下一轮 Gemini Task (Carbon) 定时唤醒观看。</div>
+              <h3>本集指定分析重点</h3>
+              <div class="deep-text">${esc(q.focus || "")}</div>
+            </div>
+          `;
+          return;
+        }
+      }
+
+      const rid = state.selectedKey.replace(/^rep:/, "");
+      const rep = reports.find((x) => (x.job_id || x.bvid) === rid) || reports[0];
+      if (!rep) return;
+
+      const baseUrl = rep.url || (rep.bvid ? `https://www.bilibili.com/video/${rep.bvid}` : "");
+      const takeawaysHtml = (rep.key_takeaways || []).map((t) => `<li>${esc(t)}</li>`).join("");
+      const visualsHtml = (rep.visual_board_details || []).map((v) => `<li>${esc(v)}</li>`).join("");
+      const risksHtml = (rep.blindspots_or_risks || []).map((c) => `<li>${esc(c)}</li>`).join("");
+
+      const tlHtml = (rep.timeline_notes || []).map((node) => {
+        if (typeof node === "string") {
+          return `<div class="tl-row">${esc(node)}</div>`;
+        }
+        const ts = node.timestamp || node.time || "00:00";
+        const jump = timeJumpUrl(baseUrl, ts);
+        return `
+          <div class="tl-row">
+            <div class="tl-head">
+              <a class="ts-badge" href="${esc(jump)}" target="_blank" rel="noopener">${esc(ts)}</a>
+              <span class="tl-topic">${esc(node.topic || node.heading || "")}</span>
+            </div>
+            <div>${esc(node.detail || node.content || "")}</div>
+            ${node.visual_evidence || node.screen_detail ? `<div class="tl-visual">画面细节：${esc(node.visual_evidence || node.screen_detail)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      mainEl.innerHTML = `
+        <div class="report-box">
+          <div class="report-header">
+            <h2>${esc(rep.title || rep.bvid)}</h2>
+            <div class="meta-bar">
+              <span>UP主：<strong>${esc(rep.owner || "未知")}</strong></span>
+              <span>BV号：<code>${esc(rep.bvid || "")}</code></span>
+              ${rep.duration_sec ? `<span>时长：${esc(fmtDur(rep.duration_sec))}</span>` : ""}
+              <span>分析完成：${esc(rep.analyzed_at || "")}</span>
+              ${baseUrl ? `<a href="${esc(baseUrl)}" target="_blank" rel="noopener">打开 B 站原片 ↗</a>` : ""}
+            </div>
+          </div>
+
+          <div class="one-liner">${esc(rep.one_liner || rep.summary || "")}</div>
+
+          ${takeawaysHtml ? `<h3>核心信息与关键结论</h3><ol class="clean">${takeawaysHtml}</ol>` : ""}
+          ${tlHtml ? `<h3>时间轴逐段精读（点击时间戳直达原片秒数）</h3><div class="timeline-list">${tlHtml}</div>` : ""}
+          ${visualsHtml ? `<h3>关键画面 / 图表 / 板书数据还原</h3><ul class="clean">${visualsHtml}</ul>` : ""}
+          ${rep.deep_analysis ? `<h3>逻辑拆解与深度分析</h3><div class="deep-text">${esc(rep.deep_analysis)}</div>` : ""}
+          ${risksHtml ? `<h3>局限性、风险与待验证点</h3><ul class="clean">${risksHtml}</ul>` : ""}
+        </div>
+      `;
+    }
+
+    document.getElementById("refresh-btn").addEventListener("click", reloadFresh);
+    render();
+    reloadFresh();
+  </script>
+</body>
+</html>

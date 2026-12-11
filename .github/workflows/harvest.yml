@@ -1,0 +1,70 @@
+name: Harvest Gemini Reports
+
+on:
+  repository_dispatch:
+    types: [bili-nightwatch-report]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: bili-nightwatch-state
+  cancel-in-progress: false
+
+jobs:
+  harvest_and_publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 5
+
+      - name: Apply incoming report(s) & rebuild PWA
+        env:
+          PAYLOAD_GZ_B64: ${{ github.event.client_payload.reports_gz_b64 }}
+        run: |
+          if [ -n "$PAYLOAD_GZ_B64" ]; then
+            python3 scripts/apply_reports.py --payload-gz-b64 "$PAYLOAD_GZ_B64" --cleanup-out /tmp/cleanup_assets.txt
+          else
+            python3 scripts/apply_reports.py --rebuild-only
+          fi
+
+      - name: Clean up consumed temporary MP4 assets from media-inbox Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -s /tmp/cleanup_assets.txt ]; then
+            while IFS= read -r asset; do
+              if [ -n "$asset" ]; then
+                gh release delete-asset media-inbox "$asset" -y >/dev/null 2>&1 || true
+              fi
+            done < /tmp/cleanup_assets.txt
+          fi
+
+      - name: Commit reports & updated queue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/queue.json data/reports_bundle.json data/site_data.js reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "feat(reports): publish Gemini NightWatch video analysis"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
