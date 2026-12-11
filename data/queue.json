@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T00:43:53+08:00",
-  "ready_count": 6,
-  "done_count": 26,
+  "updatedAt": "2026-12-12T00:53:52+08:00",
+  "ready_count": 4,
+  "done_count": 28,
   "batches": [
     {
       "batch_id": "batch_20261211_232415",
@@ -210,7 +210,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1YnqVY4EYn_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": "2026-12-12T00:28:52+08:00"
+      "completed_at": "2026-12-12T00:53:52+08:00"
     },
     {
       "job_id": "ep_BV13u61BLEEA_p1",
@@ -316,7 +316,7 @@
       "job_id": "ep_BV14Ac3eeEGW_p1",
       "batch_id": "batch_20261211_232415",
       "order": 13,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV14Ac3eeEGW",
       "page": 1,
       "title": "【从零构建交易系统】12. 如何从谎言中脱离，看到真相，第一次看建议关弹幕（不要剧透）",
@@ -335,7 +335,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV14Ac3eeEGW_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:53:52+08:00"
     },
     {
       "job_id": "ep_BV1BkCnzjEpQ_p1",
@@ -366,7 +366,7 @@
       "job_id": "ep_BV1fBBcBfELT_p1",
       "batch_id": "batch_20261211_232415",
       "order": 15,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1fBBcBfELT",
       "page": 1,
       "title": "【交易系统2.0】8. 浮盈加仓，一把亏光还是逆天改命。（轮回化势诀第8期）",
@@ -385,7 +385,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1fBBcBfELT_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:53:52+08:00"
     },
     {
       "job_id": "ep_BV1tJ1LYLERG_p1",
