@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T01:09:03+08:00",
-  "ready_count": 3,
-  "done_count": 29,
+  "updatedAt": "2026-12-12T01:13:49+08:00",
+  "ready_count": 0,
+  "done_count": 32,
   "batches": [
     {
       "batch_id": "batch_20261211_232415",
@@ -591,7 +591,7 @@
       "job_id": "ep_BV1ukXSBpEEQ_p1",
       "batch_id": "batch_20261211_232415",
       "order": 24,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1ukXSBpEEQ",
       "page": 1,
       "title": "【交易系统2.0】10. 买卖点规范化。（轮回化势诀第10期）",
@@ -610,13 +610,13 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1ukXSBpEEQ_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T01:13:49+08:00"
     },
     {
       "job_id": "ep_BV1KkZcBdEn1_p1",
       "batch_id": "batch_20261211_232415",
       "order": 25,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1KkZcBdEn1",
       "page": 1,
       "title": "【交易系统2.0】11. 标准化开仓，过滤情绪化交易。（轮回化势诀第11期）",
@@ -635,7 +635,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1KkZcBdEn1_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T01:13:49+08:00"
     },
     {
       "job_id": "ep_BV1T5mZYiEBz_p1",
@@ -716,7 +716,7 @@
       "job_id": "ep_BV1B63z6BEgs_p1",
       "batch_id": "batch_20261211_232415",
       "order": 29,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1B63z6BEgs",
       "page": 1,
       "title": "【交易系统2.0】12. 最后一期，来洗脑",
@@ -735,7 +735,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1B63z6BEgs_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T01:13:49+08:00"
     },
     {
       "job_id": "ep_BV1jJC9BHEN6_p1",
