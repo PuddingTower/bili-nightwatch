@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T00:18:47+08:00",
-  "ready_count": 20,
-  "done_count": 12,
+  "updatedAt": "2026-12-12T00:23:47+08:00",
+  "ready_count": 16,
+  "done_count": 16,
   "batches": [
     {
       "batch_id": "batch_20261211_232415",
@@ -41,7 +41,7 @@
       "job_id": "ep_BV1BhnL6fEsV_p1",
       "batch_id": "batch_20261211_232415",
       "order": 2,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1BhnL6fEsV",
       "page": 1,
       "title": "261019 趋势通简要介绍，期货训练演示",
@@ -60,13 +60,13 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1BhnL6fEsV_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:23:47+08:00"
     },
     {
       "job_id": "ep_BV1yEUKB5EUU_p1",
       "batch_id": "batch_20261211_232415",
       "order": 3,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1yEUKB5EUU",
       "page": 1,
       "title": "【交易系统2.0】5. 长期稳定盈利更爽，还是预测抄底更爽。（轮回化势诀第5期）",
@@ -85,7 +85,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1yEUKB5EUU_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:23:47+08:00"
     },
     {
       "job_id": "ep_BV1yYzdYKEuY_p1",
@@ -666,7 +666,7 @@
       "job_id": "ep_BV1YRHt6REuh_p1",
       "batch_id": "batch_20261211_232415",
       "order": 27,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1YRHt6REuh",
       "page": 1,
       "title": "261005 长假训练特辑 - 3",
@@ -685,7 +685,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1YRHt6REuh_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:23:47+08:00"
     },
     {
       "job_id": "ep_BV1yC2KBgEtY_p1",
@@ -741,7 +741,7 @@
       "job_id": "ep_BV1jJC9BHEN6_p1",
       "batch_id": "batch_20261211_232415",
       "order": 30,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1jJC9BHEN6",
       "page": 1,
       "title": "【交易系统2.0】4. 如何更好盈利，灵活变通还是有所坚持。（轮回化势诀第4期）",
@@ -760,7 +760,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1jJC9BHEN6_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:23:47+08:00"
     },
     {
       "job_id": "ep_BV1ykyvziEkD_p1",
