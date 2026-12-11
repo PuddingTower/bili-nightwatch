@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T01:19:05+08:00",
+  "updatedAt": "2026-12-12T01:29:01+08:00",
   "reports": [
     {
       "kind": "video_report",
@@ -4156,6 +4156,203 @@
     }
   ],
   "batchSummaries": [
+    {
+      "kind": "batch_summary",
+      "batch_id": "batch_20261211_232415",
+      "title": "趋势耿鬼 1.0 / 2.0 / 3.0 / 训练 全集（32期）",
+      "one_liner": "完整遍历趋势耿鬼1.0（12期）、2.0轮回化势诀（12期）、3.0双向系统与趋势量化（3期）及Avalon实战盲训（5期）共32期视频，系统还原了从「单标的对数斜线与四态正期望启蒙」到「大盘-板块-账户三维风控+3x3九宫格标准化开仓+B~S/S~B三维同构」，再到「彻底废除斜向趋势线、滞后技术指标与单票浮盈加仓，统一为纯水平箱体条件单+1/10等权或以损定仓跨品种多空双向CTA」的三代去主观化演进闭环。",
+      "synthesis": "跨越32期全模态实盘回放与量化仿真，趋势耿鬼体系完成了四层工程跃迁：（1）数学与认识论层，以马尔可夫不可预测公理证伪天量见顶与抄底预测幻觉，用右侧突破四态期望方程（0.1x50%+0.3x10%+0.2x0%+0.4x(-10%)=+4.0%，等回踩则跌至-1.0%）与复利非对称不等式(1+a)(1-a)<1确立Minimax保下限优先原则，并通过MATLAB万人x300笔蒙特卡洛仿真定量导出单笔仓位<=10%、胜率>=40%、盈亏比>=2.0、样本量n>=300笔的遍历性盈利边界；（2）几何信号与选股层，从1.0前复权对数等比坐标下的「最低点左侧全包裹下降线+四大物理关键位+牛旗三倾角择强」，升级为2.0「同级别双高低点趋势线+鬼点交汇+大x小级别3x3九宫格状态机（硬件清零1/2/3/4/7五格，主做#6大箱体预备队2~4成>#5双临界1~2成>#8大盘连阳无压1~2成，疯牛特例#9）」，最终在3.0通过股票与棉纱期货CY0双盲对照证伪ATR/ETR滞后指标并剔除主观斜线，收敛为零歧义、零相位延迟的纯水平筹码箱体上下沿突破；（3）风控与仓位层，提出「账户即持仓加权标的」同构公理与「永远别让账户曲线二次确认破位（破位即强制封号空仓）」最高红线，将反手与浮盈加仓重定义为保下限风控模块（单票加仓仅限+300%空间且左侧连续跌停真空区龙头，普通少肥尾环境全面转向3.0「浮盈视同本金」的1/10等权分仓或1%~2%以损定仓，使9连亏总回撤锁在-3.98%以内）；（4）执行与心法层，强制正向B~S与反向S~B在「级别、形态、策略」三维严格对应以消灭参数随机性，配套连板加速「前日已完成阳线收盘价下浮7%~8%（跌停前）」与期货1/3阶梯移损，并以「学博弈原理而非死规则、认清残酷现实而非求秘诀、彻底否定预测未来才能精通交易」完成认知排毒。",
+      "common_patterns": [
+        "不预测只应对公理：价格仅由买卖盘合力决定，彻底摒弃消息面、基本面幻想、主观成本线止损及散户手搓做T/糖葫芦网格负偏态策略，突破关键位入场、破保护位离场、再过前高零情绪S->B买回。",
+        "保下限优先（Minimax生存铁律）：乘以一次-100%即归零；依托同花顺全A高压线与全景涨跌分布（跌停<=10家，众数滑入-2%~-4%禁买、-4%~-7%减仓）控总仓，单笔锁死0.5~1成轻仓或1%以损定仓，账户净值曲线绝不二次确认破位（破位即封号）。",
+        "3x3九宫格模板化过滤与>=2:1空间门禁：无条件封杀大级别未启动（1/4/7）与回踩未企稳（2/3）形态，火力集中于#6（>=80%大箱体预备队/顺）与#5（双临界窄收敛），任何开仓前必须实测距上方老祖关键位净空间盈亏比>=2:1。",
+        "几何原语去主观化演进：从1.0对数坐标最低点左包络斜线、2.0同级别形态双高低点斜线与鬼点，最终在3.0淘汰斜向趋势线与滞后技术指标，统一采用纯水平箱体上下沿画线条件单实现股票T+1与期货T+0多空双向交易。",
+        "买卖点三维同构闭环：正向B~S与反向S~B必须在级别、形态（箱体1倍等宽目标、V形反弹有赚就跑推保本）、策略（大盘风控共振进出）三维一一对应，严禁小级别试错亏损后被动装死升级为大级别持仓。",
+        "仓位波动率优化与浮盈视同本金：单票纵向浮盈加仓仅限+300%大空间且历史连续跌停无心魔龙头（独立紧止损、严禁买炸板）；常规行情确立浮盈视同本金，采用1/10动态权益等权槽位跨品种分散轮动以消除重仓波动率税。",
+        "双轨阶梯离场与连板收盘价锚定：稳步趋势按>=6根K线次级水平平台慢一拍移损（单日长上影或1~3根阴线不破形态底不走）；A股连板或垂直加速期按前一日已完成阳线收盘价下浮7%~8%（跌停封死前）或1/3回撤位机械锁利。",
+        "大数定律高频盲训：拒绝用5~10年单次赌命验证，通过Avalon无先验历史回放盲训在n>=100~300笔样本上根除撤移止损、连亏翻倍赌气、恐高漏单等违规，只关注100%正确执行系统而非单笔盈亏。"
+      ],
+      "analyzed_at": "2026-12-12T01:29:01+08:00"
+    },
+    {
+      "kind": "batch_summary",
+      "batch_id": "genggui_2_0",
+      "title": "【耿鬼交易体系总纲】2.0_轮回化势诀_全12集完整拆解手册",
+      "owner": "趋势耿鬼",
+      "owner_mid": 3546761960360178,
+      "generated_at": "2026-12-12T01:18:00+08:00",
+      "episode_count": 12,
+      "total_duration_sec": 22350,
+      "master_doc_id": "1YQ3pzAXb5Tst4jbzl9GREPd1rBadGKeIFTf0esl310g",
+      "master_doc_url": "https://docs.google.com/document/d/1YQ3pzAXb5Tst4jbzl9GREPd1rBadGKeIFTf0esl310g/edit",
+      "one_liner": "完整遍历并全模态拆解趋势耿鬼《趋势交易系统2.0（轮回化势诀）》全12集（总时长6小时12分30秒/22350秒），系统还原从1.0「单票突破求上限」向2.0「保下限优先」的工程化升维：涵盖「大盘(同花顺全A高压线)-板块-账户净值曲线」三维0%/10%/30%定性总仓位阀门与二次破位封号熔断、A/B/C三级暴跌防御与全景[-4%,-7%]最高绿柱预警、同级别对数趋势线破位离场四分法、四大几何形态与四大物理中立关键位(A>B 2:1盈亏比门槛)、大小级别3×3九宫格动态股池(#6预备队2~4成 > #5双临界1~2成 > #8连阳无压1~2成及疯牛#9三大铁律，#1/#4/#7/#2/#3五格清零)、正向B~S与反向S~B级别/形态/策略三维同构规范化买卖点、保下限三类合法反手、+300%大空间真空龙头双轨独立止损浮盈加仓，以及12只老粉盲测从30万突破104.29万实盘账单与EP12终章22条毒鸡汤认知排毒。",
+      "episodes": [
+        {
+          "ep": "EP01",
+          "job_id": "ep_BV1BPszznEer_p1",
+          "bvid": "BV1BPszznEer",
+          "title": "【交易系统2.0】1. 如何利用大趋势盈利，交易技术真的重要吗。（轮回化势诀第1期）",
+          "duration_sec": 1483,
+          "url": "https://www.bilibili.com/video/BV1BPszznEer",
+          "study_doc_title": "【耿鬼交易系统2.0精读】EP01_如何利用大趋势盈利_BV1BPszznEer",
+          "study_doc_url": "https://docs.google.com/document/d/1km0EqIwsHdmmtshsF9fgemHkz17I3uDr-mdqFWT9ccU/edit",
+          "index_doc_title": "BiliNightWatch_Report_ep_BV1BPszznEer_p1",
+          "index_doc_url": "https://docs.google.com/document/d/18gOKRdyE2iwRsZFSoqjx9iVyYeEJiMz6YLD-rd_1VWY/edit",
+          "one_liner": "作为《轮回化势诀（交易系统2.0）》开篇，本集以金风科技（002202）盲测复盘与173笔真实训练曲线为载体，确立了「同级别形态高低点确认对数趋势线」、「破位离场四分法（含个股2%-4%/大盘1%-2%硬容差、收盘价原则、临界态看大盘与下影线低点、连板妖股跌停前止损）」及「牛市看日线/熊市看60分钟」等硬核技术SOP，并在哲学层面点破「技术在交易系统中最基础却最不重要，认知须复杂而执行须极简」的核心心法。"
+        },
+        {
+          "ep": "EP02",
+          "job_id": "ep_BV1jn1wB2EXH_p1",
+          "bvid": "BV1jn1wB2EXH",
+          "title": "【交易系统2.0】2. 你愿意为长期稳定赚钱，放弃哪些东西。（轮回化势诀第2期）",
+          "duration_sec": 1403,
+          "url": "https://www.bilibili.com/video/BV1jn1wB2EXH",
+          "study_doc_title": "【耿鬼交易系统2.0精读】EP02_为长期稳定赚钱放弃什么_BV1jn1wB2EXH",
+          "study_doc_url": "https://docs.google.com/document/d/1e6blRFhsUggvVQOCzkMTV7MptD6Vj0yrQChTr0MvGiI/edit",
+          "index_doc_title": "BiliNightWatch_Report_ep_BV1jn1wB2EXH_p1",
+          "index_doc_url": "https://docs.google.com/document/d/166iC19CtBFaGfzBDpiASPe1bGrffHGHWCBPMo09VSqE/edit",
+          "one_liner": "以「不是趋势就是形态」确立四大几何形态分类，通过龙磁科技（300835）盲测回放完整演绎脉冲真空区补形态、本金零暴露加仓与60分钟牛旗次高点防骗线法则，并立下「价格仅由买卖盘决定、没有第三个原因，彻底放弃个人感情与消息基本面」的趋势交易铁律。"
+        },
+        {
+          "ep": "EP03",
+          "job_id": "ep_BV1yC2KBgEtY_p1",
+          "bvid": "BV1yC2KBgEtY",
+          "title": "【交易系统2.0】3. 格局赚得更多，还是小偷小摸更多。（轮回化势诀第3期）",
+          "duration_sec": 1803,
+          "url": "https://www.bilibili.com/video/BV1yC2KBgEtY",
+          "study_doc_title": "【耿鬼交易系统2.0精读】EP03_格局与小偷小摸的选择_BV1yC2KBgEtY",
+          "study_doc_url": "https://docs.google.com/document/d/1-FDzra2ohK_sntdRp8ZkLN98wrFGhA_DgTplwISpw1Q/edit",
+          "index_doc_title": "BiliNightWatch_Report_ep_BV1yC2KBgEtY_p1",
+          "index_doc_url": "https://docs.google.com/document/d/1G4tiBShdQYr0qov1iWYyKJAdRUsJoIhiRKUKWnOEgIg/edit",
+          "one_liner": "系统阐明寻找关键位的四大物理手段（形态水平高低点/历史极值、凸包斜/平边界、跳空缺口、巨量区域），通过地狱难度震荡股浙江仙通（603239）盲测演示离场级别一致性、A与B大小级别从属法则（2:1盈亏比门槛）及亏损递减仓位纪律，并结合风电设备（881280）正反周期确立「大趋势向下/震荡市小偷小摸（赚2%或关键位下出上影线即走），两次大级别突破（A+B）确认转势后全力格局吃主升波段（实测+24.18%）」的双模式动态切换体系。"
+        },
+        {
+          "ep": "EP04",
+          "job_id": "ep_BV1jJC9BHEN6_p1",
+          "bvid": "BV1jJC9BHEN6",
+          "title": "【交易系统2.0】4. 如何更好盈利，灵活变通还是有所坚持。（轮回化势诀第4期）",
+          "duration_sec": 2366,
+          "url": "https://www.bilibili.com/video/BV1jJC9BHEN6",
+          "study_doc_title": "【耿鬼交易系统2.0精读】EP04_灵活变通还是有所坚持_BV1jJC9BHEN6",
+          "study_doc_url": "https://docs.google.com/document/d/1gREnDv5e6kZtgOEcMp8TRAiy19iXLOt9YxQouQpb6ns/edit",
+          "index_doc_title": "BiliNightWatch_Report_ep_BV1jJC9BHEN6_p1",
+          "index_doc_url": "https://docs.google.com/document/d/1fs-iL2X5e2f6aL7ClZ1oWpRnJjmwXaNt2i2tt6qQzuk/edit",
+          "one_liner": "以天赐材料（SZ002709，2019.11-2020.02）全周期盲测回放为载体，确立以『值不值得（大级别多空背景+上方关键位盈亏比>=2:1）』为标尺的动态博弈体系：大级别压制下（1.3:1低盈亏比）必须灵活降级轻仓、有赚就跑，冲破『大级别下降趋势线+老祖水平关键位+股价』三线重合点转牛后必须坚持重仓宽止损格局主升浪，并配套连板加速『跌停前（-8%）离场』与高位加仓『反手形态A/B轴截断（禁拖C底）』铁律。"
+        },
+        {
+          "ep": "EP05",
+          "job_id": "ep_BV1yEUKB5EUU_p1",
+          "bvid": "BV1yEUKB5EUU",
+          "title": "【交易系统2.0】5. 长期稳定盈利更爽，还是预测抄底更爽。（轮回化势诀第5期）",
+          "duration_sec": 2177,
+          "url": "https://www.bilibili.com/video/BV1yEUKB5EUU",
+          "study_doc_title": "【耿鬼交易系统2.0精读】EP05_长期稳定盈利与预测抄底_BV1yEUKB5EUU",
+          "study_doc_url": "https://docs.google.com/document/d/13bc3xjAYFwhQ2KTmQ933BW82TYo2mFmgrmIGJx-gM5Q/edit",
+          "index_doc_title": "BiliNightWatch_Report_ep_BV1yEUKB5EUU_p1",
+          "index_doc_url": "https://docs.google.com/document/d/14sQ9vUSKfaFcInXc8nQQP1YxJlhPKKQddk5vNocNtn0/edit",
+          "one_liner": "正式确立交易系统2.0「大盘→板块→自身账户曲线」三维宏观风控框架与0%/10%/30%定性仓位阀门，通过600536中国软件2022年盲测复盘实证「下降空仓避险、反手轻仓试错、严禁账户曲线二次确认破位、关注系统正确执行而非单次盈亏或预测抄底」的长期稳定复利正道。"
+        },
+        {
+          "ep": "EP06",
+          "job_id": "ep_BV1JYmwBxEhQ_p1",
+          "bvid": "BV1JYmwBxEhQ",
+          "title": "【交易系统2.0】6. 尽量多赚与尽量少亏，长期坚持哪一点更有优势。（轮回化势诀第6期）",
+          "duration_sec": 1724,
+          "url": "https://www.bilibili.com/video/BV1JYmwBxEhQ",
+          "study_doc_title": "【耿鬼交易系统2.0精读】EP06_尽量多赚与尽量少亏_BV1JYmwBxEhQ",
+          "study_doc_url": "https://docs.google.com/document/d/1R8PjXT9q4s--cMB7Q1tMmdg21GTL0mbRAj-lIxVxukE/edit",
+          "index_doc_title": "BiliNightWatch_Report_ep_BV1JYmwBxEhQ_p1",
+          "index_doc_url": "https://docs.google.com/document/d/1il82ZZzDjApmON1AghUREFoIHbN87fq0hR03t6F8p1Q/edit",
+          "one_liner": "用复利非对称不等式(1+a)(1-a)<1与A股涨跌停尾部偏度证明「尽量少亏（避开最惨10天、保下限）」是第一目标、「尽量多赚（抓住最佳10天、主升加仓）」是第二目标，建立A/B/C三级暴跌防御体系，并通过铜牛信息(300895)叠加沪指双屏盲测（股灾暴跌61%背景下4战1胜3负仍净赚+3520元）完整演绎风控双向铁律。"
+        },
+        {
+          "ep": "EP07",
+          "job_id": "ep_BV1gimqBgEMf_p1",
+          "bvid": "BV1gimqBgEMf",
+          "title": "【交易系统2.0】7. 让人最爽的一种形态突破：反手。（轮回化势诀第7期）",
+          "duration_sec": 1918,
+          "url": "https://www.bilibili.com/video/BV1gimqBgEMf",
+          "study_doc_title": "【耿鬼交易系统2.0精读】EP07_最爽形态突破之反手_BV1gimqBgEMf",
+          "study_doc_url": "https://docs.google.com/document/d/1Y2o1REdXMyupEKRVFftoVhzosfqAM7_vAKD3lV5ijS0/edit",
+          "index_doc_title": "BiliNightWatch_Report_ep_BV1gimqBgEMf_p1",
+          "index_doc_url": "https://docs.google.com/document/d/1OmdeZd54JH_BI0eoJ8WR0bTSCDORFrs2lIFaWP1VnyU/edit",
+          "one_liner": "反手在图形上表现为让人最爽的V形/倒V形突破，但在2.0系统中本质属于风控模块而非暴富工具——其唯一核心目标是「保下限」（截断冲高回落-3R净值回撤与过山车折损），仅限在「加速结束、假破位、小级别转势」三类场景且盈亏比大于1时克制执行，从而在根源上杜绝频繁交易。"
+        },
+        {
+          "ep": "EP08",
+          "job_id": "ep_BV1fBBcBfELT_p1",
+          "bvid": "BV1fBBcBfELT",
+          "title": "【交易系统2.0】8. 浮盈加仓，一把亏光还是逆天改命。（轮回化势诀第8期）",
+          "duration_sec": 2365,
+          "url": "https://www.bilibili.com/video/BV1fBBcBfELT",
+          "study_doc_title": "【耿鬼交易系统2.0精读】EP08_浮盈加仓的利弊边界_BV1fBBcBfELT",
+          "study_doc_url": "https://docs.google.com/document/d/1GIwTLgd0hTE0c3SpeDoGFyX4ein0nkXIqwFSzSRq81A/edit",
+          "index_doc_title": "BiliNightWatch_Report_ep_BV1fBBcBfELT_p1",
+          "index_doc_url": "https://docs.google.com/document/d/1NlTx_KahBroaPneQVBveNDk3Hj-nB8c2_lJ3bh8VGKY/edit",
+          "one_liner": "将浮盈加仓定性为高阶风控而非买点技术，通过新易盛（主跌零加仓）、长盈精密（普通波段加仓受折磨）与孚日股份（300%真空大空间多轮连板加仓狂赚7.95万将总收益率推至+63.53%）三大盲测实证，确立「+300%大空间+历史连续跌停真空区+底仓利润垫+加仓单独立紧止损/连板跌停前合并锁盈+高标不买炸板跌停必走」的逆天改命铁律。"
+        },
+        {
+          "ep": "EP09",
+          "job_id": "ep_BV1SZc3zKEZn_p1",
+          "bvid": "BV1SZc3zKEZn",
+          "title": "【交易系统2.0】9. 股池专题，趋势如何选股、分类、长期跟踪。（轮回化势诀第9期）",
+          "duration_sec": 1477,
+          "url": "https://www.bilibili.com/video/BV1SZc3zKEZn",
+          "study_doc_title": "【耿鬼交易系统2.0精读】EP09_九宫格股池选股分类与跟踪_BV1SZc3zKEZn",
+          "study_doc_url": "https://docs.google.com/document/d/16Y2eJnCEBQZXSrqm8380n82iIq-QCDm5e4_vDn9Tz2s/edit",
+          "index_doc_title": "BiliNightWatch_Report_ep_BV1SZc3zKEZn_p1",
+          "index_doc_url": "https://docs.google.com/document/d/1ZmRmvnC4eRQd8M3UbZwEk4I-yjtZV59EXC3WziahZL8/edit",
+          "one_liner": "构建「大级别（没/临/动）×小级别（没/临/动）」3×3九宫格动态股池状态机，左列（#1/#4/#7）一票否决不看，以#5双临界共振为最优解、#6强势收敛为预备队、#9严测空间禁乱追，用静态分类操作模板彻底取代盘中情绪化交易并实现跨周期长期跟踪。"
+        },
+        {
+          "ep": "EP10",
+          "job_id": "ep_BV1ukXSBpEEQ_p1",
+          "bvid": "BV1ukXSBpEEQ",
+          "title": "【交易系统2.0】10. 买卖点规范化。（轮回化势诀第10期）",
+          "duration_sec": 1774,
+          "url": "https://www.bilibili.com/video/BV1ukXSBpEEQ",
+          "study_doc_title": "【耿鬼交易系统2.0精读】EP10_买卖点规范化_BV1ukXSBpEEQ",
+          "study_doc_url": "https://docs.google.com/document/d/1Rm9yHsZLm6W1Fv6tbaT5xVIflUX9dqy_czdo5sIP7oY/edit",
+          "index_doc_title": "BiliNightWatch_Report_ep_BV1ukXSBpEEQ_p1",
+          "index_doc_url": "https://docs.google.com/document/d/15OI6fb0Z8LtH8RP_UqaDexnz7aTEs-jr0Tupfi4xVXU/edit",
+          "one_liner": "确立2.0买卖点成对闭环公理（正向B-S与反向S-B必须在级别、形态、策略三要素上严格同构对应以消灭随机性），并通过盲测605218伟时电子完整演示九宫格147鬼点2:1试错、启动防洗盘与10cm连板最高收盘价回撤7%至8%合并止盈全流程，以1成仓位斩获总账户+5.47%净值增长并精准逃顶一字跌停。"
+        },
+        {
+          "ep": "EP11",
+          "job_id": "ep_BV1KkZcBdEn1_p1",
+          "bvid": "BV1KkZcBdEn1",
+          "title": "【交易系统2.0】11. 标准化开仓，过滤情绪化交易。（轮回化势诀第11期）",
+          "duration_sec": 1737,
+          "url": "https://www.bilibili.com/video/BV1KkZcBdEn1",
+          "study_doc_title": "【耿鬼交易系统2.0精读】EP11_标准化开仓过滤情绪化交易_BV1KkZcBdEn1",
+          "study_doc_url": "https://docs.google.com/document/d/1xgXz00fxmLfojU-svPWwhtoorbWD2sxBLFFhhQFtoXQ/edit",
+          "index_doc_title": "BiliNightWatch_Report_ep_BV1KkZcBdEn1_p1",
+          "index_doc_url": "https://docs.google.com/document/d/1XdBEXhuUe6MTa4liBE3OE1lCkwhgzL4RgIeeB9Jf5fw/edit",
+          "one_liner": "将个股走势投射至「大级别×小级别」3×3九宫格矩阵，强制清零#1/#4/#7/#2/#3五格仓位，仅保留#6（顺/预备队2~4成）、#5（双临界1~2成）、#8（大盘连阳无压力下1~2成）与#9（疯牛新高2板内1~3成）四格模板化开仓，配合道明光学(SZ002632)盲测验证「V形#3有赚就跑」，彻底剥夺情绪化交易空间。"
+        },
+        {
+          "ep": "EP12",
+          "job_id": "ep_BV1B63z6BEgs_p1",
+          "bvid": "BV1B63z6BEgs",
+          "title": "【交易系统2.0】12. 最后一期，来洗脑",
+          "duration_sec": 2123,
+          "url": "https://www.bilibili.com/video/BV1B63z6BEgs",
+          "study_doc_title": "【耿鬼交易系统2.0精读】EP12_最后一期系统认知洗脑_BV1B63z6BEgs",
+          "study_doc_url": "https://docs.google.com/document/d/1Kt2jIulNFe31OZPaRqY2Ec9eZy6fhg2RAfkyCF3NXgU/edit",
+          "index_doc_title": "BiliNightWatch_Report_ep_BV1B63z6BEgs_p1",
+          "index_doc_url": "https://docs.google.com/document/d/194PuQ2QZNN1dfcVLTfBf2_bw-h5QPLJfNQEjheQ1G5o/edit",
+          "one_liner": "作为股票《趋势交易系统》1.0+2.0共24期的封山收官篇，本集通过逐条解剖22条散户高频洗脑黑话与「糖葫芦式网格买入」实盘惨案完成深度认知排毒，并跨学科迁移提炼出「学原理而非死背规则、认清现实而非迷信秘诀、精通交易必须否定预测未来」三大终极元命题，锚定十年震荡上行的账户长牛曲线。"
+        }
+      ],
+      "core_synthesis": {
+        "top_down_3d_valve_and_abc_crash_defense": "基于(1+a)(1-a)=1-a^2<1复利非对称定律确立保下限第一顺位；以大盘(同花顺全A 883957)-板块-自身账户净值曲线三维联动设定总仓位上限（下降期0%空仓、首次反手10%试错、二次确认转势30%核心仓，账户净值曲线二次确认破位立即封号空仓）；大形态水平下界破位防A级连续千股跌停，同花顺A股全景[-4%,-7%]绿柱成最高柱或跌停>10家触发B/C级防线严禁格局。",
+        "structure_geometry_and_four_way_exit": "强制前复权+对数+10%等比坐标，连接两个同级别形态高低点确认趋势线；确立破位离场四分法（①盘中破交点超个股2%-4%[标准3%]/大盘1%-2%硬容差直接止损；②容差内下影线拉回看收盘价持有；③临界模糊态大盘差直接走、大盘不差守当日下影线最低点；④连板按前完成阳线收盘价-7%~-8%跌停前走）及牛市看日线/熊市看60分钟周期铁律；所有形态归为平行/收敛/发散后收敛/V形四类，关键位四大物理来源中立化且A>B时严守>=2:1盈亏比门槛，两次大级别突破确认转势前小偷小摸、转势后全力格局。",
+        "nine_grid_stock_pool_and_standardized_entry": "构建横轴大级别(没/临/动)×纵轴小级别(没/临/动)3×3九宫格状态机：一刀切清零#1/#4/#7/#2/#3五格开仓权重（#3留池等收敛转化3->6->9），仅准入四格——第一皇冠#6(大动+小临/80%+大箱体预备队，首笔2~4成仓，依大盘强弱防哈基妖)、第二主力#5(双临界共振1~2成仓，严查大小关键位重合度，不重合禁下方抢跑)、第三受限#8(1~2成仓，优先级5>8，须大盘连阳且不在压力位下)及疯牛特例#9(1~3成仓，须全A放量+历史新高或连跌停真空区+突破2板内且测幅尺空间达标)。",
+        "bs_sb_isomorphism_reversal_and_pyramiding": "正向B~S与反向S~B必须在级别、形态(箱体1:1等宽目标、小V形0%保本线)、策略(大盘风控同源进出与避险后企稳回补)三维度严格对应，锁定三线时空交汇标准鬼点；反手唯一使命是保下限(防AX/BV -3R回撤)，仅限加速结束X、顺大势假破位、高位小转势三类且A/B>=1；普通20%-50%波段走九宫格横向分仓，纵向浮盈加仓严限+300%大空间+历史连续跌停真空区龙头，按剩余可用资金10%指数衰减递减加仓(单股<=30%)，未脱离成本设独立分时紧止损+第4小时法则，连板后合并跌停前止盈，绝不买炸板。",
+        "cognitive_detox_and_three_meta_axioms": "划清小散(年薪百万以下/无50万十年闲钱)只做交易绝不做长线价值投资的阶级边界(class)，粉碎下跌没人独善其身、十年价投、糖葫芦网格越跌越买、天量预测、量化收割论等22条洗脑黑话，确立「讲原理高于死规则、认清现实高于迷信秘诀、精通交易必须否定预测未来」三大终极元命题。"
+      },
+      "analyzed_at": "2026-12-12T01:29:01+08:00"
+    },
     {
       "kind": "batch_summary",
       "batch_id": "genggui_1_0",
