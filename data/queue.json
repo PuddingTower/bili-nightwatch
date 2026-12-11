@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T00:23:47+08:00",
-  "ready_count": 16,
-  "done_count": 16,
+  "updatedAt": "2026-12-12T00:28:52+08:00",
+  "ready_count": 12,
+  "done_count": 20,
   "batches": [
     {
       "batch_id": "batch_20261211_232415",
@@ -16,7 +16,7 @@
       "job_id": "ep_BV13k2fYGEN9_p1",
       "batch_id": "batch_20261211_232415",
       "order": 1,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV13k2fYGEN9",
       "page": 1,
       "title": "【从零构建交易系统】1. 如何使用手机回测你的交易策略，无需编程且免费",
@@ -35,7 +35,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV13k2fYGEN9_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:28:52+08:00"
     },
     {
       "job_id": "ep_BV1BhnL6fEsV_p1",
@@ -166,7 +166,7 @@
       "job_id": "ep_BV1VgyaYaEu5_p1",
       "batch_id": "batch_20261211_232415",
       "order": 7,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1VgyaYaEu5",
       "page": 1,
       "title": "【从零构建交易系统】2. 如何科学地加仓",
@@ -185,13 +185,13 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1VgyaYaEu5_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:28:52+08:00"
     },
     {
       "job_id": "ep_BV1YnqVY4EYn_p1",
       "batch_id": "batch_20261211_232415",
       "order": 8,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1YnqVY4EYn",
       "page": 1,
       "title": "【从零构建交易系统】10. 如何判断当天盘面强弱，以及盘中是否放量",
@@ -210,7 +210,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1YnqVY4EYn_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:28:52+08:00"
     },
     {
       "job_id": "ep_BV13u61BLEEA_p1",
@@ -291,7 +291,7 @@
       "job_id": "ep_BV1uZyrYHEjm_p1",
       "batch_id": "batch_20261211_232415",
       "order": 12,
-      "status": "ready",
+      "status": "done",
       "bvid": "BV1uZyrYHEjm",
       "page": 1,
       "title": "【从零构建交易系统】3. 为什么不要去预测市场",
@@ -310,7 +310,7 @@
       "meta_url": "https://github.com/PuddingTower/bili-nightwatch/releases/download/media-inbox/ep_BV1uZyrYHEjm_p1_meta.json",
       "focus": "逐集完整观看视听流与关键帧，提取核心交易规则、K线图例与画线细节、时间轴分段笔记、参数/仓位/止损公式与方法论演进",
       "queued_at": "2026-12-11T23:24:15+08:00",
-      "completed_at": null
+      "completed_at": "2026-12-12T00:28:52+08:00"
     },
     {
       "job_id": "ep_BV14Ac3eeEGW_p1",
