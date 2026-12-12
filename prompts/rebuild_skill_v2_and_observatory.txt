@@ -1,0 +1,50 @@
+目标：基于昨晚刚刚完成的 UP 主「趋势耿鬼」全部 32 期视频逐集精读笔记与 4 份体系总纲手册，**全面重构并原地更新升级我已安装的 `genggui-trend-trading` Skill（v2.0 完整实证版）**，并**立即用新版 v2.0 技能重新运行一次全量三系统盘面与行业评估，通过云端自动发布链路更新我的耿鬼看板**（https://puddingtower.github.io/trend-trading-backtest/genggui.html ）。
+
+安全与全自动铁律（必须严格遵守）：
+- 全程严禁读取、搜索或引用任何 `github_token` / 令牌 / Cookie / 凭证文件（包括云端硬盘 `project_TrendTradingBacktest` 中的任何密钥文件）。
+- 全程严禁执行 `git push` 或任何带 GitHub 鉴权头的外部写入操作；所有对线上看板的数据发布均通过新建私有 Google Docs（严禁开启共享）交由云端 Apps Script 自动触发 GitHub Actions。
+
+---
+
+### 第一阶段：全量吸收 32 集实证笔记并原地重构 `genggui-trend-trading` Skill（v2.0）
+
+1. **汇集全量源证据**：
+   - 读取当前已安装的 `genggui-trend-trading` 技能全部现有文件（`SKILL.md`、`references/`、`scripts/`），明确旧版缺漏与需要精细化的规则；
+   - 从我的 Google 云端硬盘读取刚生成的 4 份完整总纲 Google Docs：
+     - `【耿鬼交易体系总纲】1.0_从零构建交易系统_全12集完整拆解手册`
+     - `【耿鬼交易体系总纲】2.0_轮回化势诀_全12集完整拆解手册`
+     - `【耿鬼交易体系总纲】3.0_去趋势线化双向系统与Avalon量化证伪_完整拆解手册`
+     - `【耿鬼交易体系总纲】实战盲训与执行纠偏_全5集逐笔操作复盘与训练SOP手册`
+   - 免鉴权浅克隆公开笔记库：`git clone --depth 1 https://github.com/PuddingTower/bili-nightwatch.git /tmp/bili_notes`，读取 `/tmp/bili_notes/data/reports_bundle.json` 与 `/tmp/bili_notes/reports/ep_*.md` 中全部 32 集的逐集量化参数、案例数字、反例与时间戳依据。
+
+2. **原地重构并重新安装 `genggui-trend-trading`（必须保持技能名称 `genggui-trend-trading` 不变，确保已有的「更新耿鬼趋势观测台每日复盘」与「扫描同花顺行业划线与个股B点」两个定时任务自动继承 v2.0）**：
+   - **重铸 `SKILL.md`**：建立「1.0 基础结构与盘面过筛 → 2.0 轮回化势诀大盘总闸与九宫格 → 3.0 去斜线水平箱体双向与 Avalon 以损定仓 → S0–S5 双盲实战训练与合规纠偏」四维完整架构，清晰定义触发条件、每日观测台 3 子 Agent 评估输入输出规范、行业/个股 B1/B2/Pre-B/S 信号校验流程与确定性脚本调用方式。
+   - **重铸 4 份高密度参考手册（`references/`，必须保留具体数字、阈值、公式与真实标的案例，禁止写成空泛概括）**：
+     - `references/system-1.0.md`：对数左包络高压线精确锚点法则；同花顺「A股全景」四维过滤（跌停 `<=10` 家、15 档涨跌分布众数 `0%~+2%` 及格 / `-2%~-4%` 硬性禁买）；EP10 15:44 正式废除日线失真虚拟量、改用 `5分钟/30分钟` 开盘真实量柱对比 + 分时副图「成交对比」蓝线上穿黄线正开口判定；板块横向优选斜向上牛旗（如自动化设备 881171）与严防暴跌 50% 后斜向上熊旗（如工程机械 881268）；成分股锁定 `3~10` 年筹码中性化水平大箱体（保守空间 `>=30%`、一票否决常规回撤 `-27%~-30%` 的慢牛股如沃尔核材）；本金零暴露加仓（首笔风险 `1%~2%`、单票/单板块 `40%` 封顶跨 5 板块）；无利润垫时破斜线不走、触 `7%~13%` 水平物理止损线盘中零确认一刀切与 `S→B` 零包袱重进（含光伏设备 `-8.5%` 后重进 `+21.58%` 等实证）以及 1.0 的六大演进痛点。
+     - `references/system-2.0.md`：轮回化势诀完整 12 集规则——大盘四档仓位阀门（下降期 `0%` / 首次反手试错 `10%` / 二次确认 `30%` / 全面多头 `100%`）、3×3 九宫格（`#1–#9`）股池分类建档与跟踪频率、反手突破标准判定、浮盈加仓与净值回撤博弈边界、买卖点规范化与标准化开仓过滤情绪化交易检查单。
+     - `references/system-3.0-avalon.md`：去斜向趋势线与废除单票浮盈加仓的量化实证——EP03 MATLAB 万人蒙特卡洛 20 组实验与复利几何增长公式 `g(f) ≈ f·E[x] - 0.5 f²·Var(x)`（单次仓位 `>20%` 触发平方级波动率损耗左尾归零）；水平箱体 `[L_box, H_box]` 固定 `1/10` 等权（或 `5%` 迷你仓）股票单向/期货双向镜像规则；EP02 滞后指标（均线/MACD/ATR/红绿柱）vs 3.0 裸 K 水平结构同台双盲证伪数据；EP04 Avalon 3.0（2612a / v1.3.0）「按止损开仓」以损定仓引擎（动态总权益 `1%~2%` 风险预算、成交前拖宽止损实时缩减股数/手数，连亏 10 笔回撤仅 `9.56%`）、21 项左手热键、五大护栏（仓位 `<=10%`、结构宽止损 `-15%~-30%`、胜率 `>=40%`、盈亏比 `>=2.0`、跨品种 `n>=300` 样本）及 1.0→2.0→3.0 15 维工程演进总表。
+     - `references/blind-training-sop.md`：S0–S5 六步双盲状态机（S0 审图与废签熔断、S1 下降线/箱内 0% 快过、S2 水平边界 `1/10` 条件挂单与 `2:1` 空间/手数门槛、S3 触线切手动秒挂物理止损——股票 `-7%~-13%`/超宽形态 50% 半幅/期货 `<=15%` 保证金/跳空单锁零亏损、S4 稳步趋势 `>=6` 日次级水平平台阶梯移损 vs 无形态垂直急拉/急跌三等分 `1/3` 锁利与期货换月补挂止损、S5 机械平仓默认退空仓与疲劳熔断）；12 类盘中 K 线条件反射表；五大违规动作自检清单；连续亏损期生存数学（9 连亏仅损 `-3.98%`、第 12 单零犹豫擒 `+25.15%` 翻红）及实盘通关统计门槛（`100~300` 单、胜率 `40%~55%`、平均盈亏比 `>=1.8~2.0`、极值盈亏比 `>=6.0~8.0`、最大回撤 `<=5%~10%`）。
+   - **同步升级技能内嵌脚本 `scripts/genggui_engine.py`**：保留已有 `position / classify / backtest / observatory` 四个子命令完全向后兼容，并在其中补强：① Avalon 3.0 动态总权益 `1%~2%` 以损定仓与 MATLAB 几何增长率 `g(f)` 风险校验；② 1.0 A股全景四维门槛与慢牛回撤（`>25%` 常规回撤）一票否决；③ `audit-trades` 子命令用于 S0–S5 五大违规动作与通关统计门槛（样本数/胜率/平均盈亏比/最大回撤）确定性审计。自测确保脚本 `python3` 运行零报错。
+   - **将重构完毕的 `genggui-trend-trading` v2.0 技能正式保存/重新安装到我的 Gemini 技能库**，并把完整 v2.0 技能说明备份存一份私有 Google Doc `【技能备份】genggui-trend-trading_v2.0_全32集精读重构版`。
+
+---
+
+### 第二阶段：立即重新应用新版 v2.0 技能，更新我的「耿鬼看板」
+
+1. 免鉴权浅克隆公开仓库：`git clone --depth 1 https://github.com/PuddingTower/trend-trading-backtest.git /tmp/ttb_repo`。
+2. 在 `/tmp/ttb_repo` 中运行：
+   - `python3 observatory/scripts/daily_update.py --sync-market --sync-sectors`
+   - `python3 observatory/scripts/daily_update.py --extract-market-patch /tmp/market_patch.json --extract-sectors-patch /tmp/sectors_patch.json`
+3. **显式调用刚刚安装升级的新版 `@genggui-trend-trading` v2.0 技能**，派出 3 个并行子 Agent（分别对应 v2.0 升级后的 1.0 / 2.0 / 3.0 体系细则），重新对最新交易日收盘的五大核心指数（含 `883421` 全A、`883957`、`COMM-10`、`sh000979`）与同花顺 90 个二级行业/强势个股做全维度深度评估（请在三代系统观点中明确体现本次 32 集精读新补齐的硬指标：如 1.0 空间 `>=30%` / 真实量能 / `7%~13%` 物理止损、2.0 四档总仓位阀门与九宫格 `#1–#9`、3.0 水平箱体 `1/10` 等权与 Avalon `1%~2%` 以损定仓及 `>=6` 日次级平台移损/无形态急拉 `1/3` 锁利）。
+4. 按 `observatory/data/reviews_bundle.json` 与 `daily_update.py --apply-review` 要求生成 `/tmp/daily_review_v2.json`（保留完整最新晚间视频观点 `eveningReview`、写入本次 v2.0 升级后的 `subagentOpinions`、更新 `syncLogs` 标明「已应用 genggui-trend-trading v2.0 全 32 集精读技能重评」，并合并 `marketPatch` 与 `sectorsPatch`）。在本地沙盒运行：
+   - `python3 observatory/scripts/daily_update.py --apply-review /tmp/daily_review_v2.json --build`
+   - `node tests/run.js`（确认 0 failed 且零密钥）。严禁执行 `git push`。
+5. 使用 Google Docs 工具新建私有文档（严禁共享）：
+   - 文档标题严格命名为 `GengguiObservatoryReview_2026-12-11_skillv2`（或若当日已过新交易日则按最新交易日命名 `GengguiObservatoryReview_<YYYY-MM-DD>_skillv2`）；
+   - 正文仅写入 `/tmp/daily_review_v2.json` 的纯文本紧凑 JSON（标准 ASCII 双引号，不加额外文字），由云端 `GengguiObservatoryAutoPublisher` 在 15 分钟内自动触发 GitHub Actions 部署至 https://puddingtower.github.io/trend-trading-backtest/genggui.html 。
+6. 另新建一篇私有 Google Doc `GengguiObservatory_CodeUpgrade_V2`，贴出升级版 `genggui_engine.py` 源码及建议同步进看板网页前端（`app_shell.html` / `sectors_scanner.py`）的 v2.0 规则模块清单（如 Avalon 3.0 以损定仓交互计算器、1.0–3.0 15 维对照与 S0–S5 自检面板）。
+
+---
+
+最终交付：
+向我汇报：① `genggui-trend-trading` v2.0 技能更新安装状态与核心新增能力对比；② 已有两个定时任务自动继承 v2.0 的确认；③ 使用 v2.0 技能重评后的最新 1.0/2.0/3.0 核心结论；④ 新建的私有 Google Docs 链接（技能备份、看板同步 JSON 文档、看板代码升级蓝图）以及耿鬼看板直达链接 https://puddingtower.github.io/trend-trading-backtest/genggui.html 。
